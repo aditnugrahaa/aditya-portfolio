@@ -104,7 +104,7 @@
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin>
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&family=Orbitron:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
@@ -125,9 +125,9 @@
             sheet: '#F7F8FA',
             ink: '#161316',
             inkMuted: '#525866',
-            cobalt: '#881337',
-            cobaltDeep: '#182CA8',
-            signal: '#C42B4D',
+            cobalt: '#1D35D1',
+            cobaltDeep: '#12239E',
+            signal: '#2563EB',
           }
         }
       }
@@ -140,8 +140,8 @@
       --bg-sheet: #F7F8FA;
       --ink: #161316;
       --ink-muted: #525866;
-      --cobalt: #881337;
-      --signal: #C42B4D;
+      --cobalt: #1D35D1;
+      --signal: #2563EB;
       --rule: rgba(0, 0, 0, 0.14);
     }
 
@@ -192,6 +192,236 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--rule);
+    }
+
+    /* Full-bleed Electric Cobalt Pointer-Parallax Streetwear Hero */
+    .gd-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 980px;
+      background: radial-gradient(75% 70% at 50% 42%, #2440E8 0%, #172EB8 58%, #0E1D80 100%);
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .gd-hero-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .gd-hero-wordmark-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: clamp(120px, 24dvh, 240px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .gd-hero-wordmark-inner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      width: fit-content;
+      max-width: 78vw;
+    }
+
+    .gd-hero-title {
+      text-align: center;
+      font-family: 'Orbitron', 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5.5rem, min(17.5vw, 25dvh), 16.5rem);
+      line-height: 0.86;
+      letter-spacing: 0.13em;
+      color: #09135A;
+      opacity: 0.92;
+      margin: 0;
+      padding-left: 0.13em;
+      text-shadow: 0 12px 32px rgba(6, 12, 58, 0.34);
+    }
+
+    .gd-hero-subtitle {
+      margin-top: clamp(0.45rem, 1.1dvh, 0.95rem);
+      margin-right: -1.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.66rem, min(0.92vw, 1.55dvh), 0.92rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(242, 244, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .gd-hero-character-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .gd-hero-character-stage {
+      position: relative;
+      width: clamp(320px, 44vw, 600px);
+      aspect-ratio: 1 / 1;
+      max-height: 82dvh;
+      max-width: 82dvh;
+      margin-bottom: -2.5vh;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 20px 36px rgba(6, 12, 48, 0.36));
+      will-change: transform;
+    }
+
+    .gd-hero-character {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .gd-hero-eyes-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+
+    .gd-eyelid {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      transform: scaleY(0);
+      animation: gdAutoBlink 4.6s ease-in-out infinite;
+      transition: transform 0.095s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gd-hero-eyes-svg.is-blinking .gd-eyelid {
+      animation: none;
+      transform: scaleY(1);
+    }
+
+    .gd-eyelid-lash {
+      opacity: 0;
+      animation: gdAutoBlinkLash 4.6s ease-in-out infinite;
+      transition: opacity 0.08s ease;
+    }
+
+    .gd-hero-eyes-svg.is-blinking .gd-eyelid-lash {
+      animation: none;
+      opacity: 1;
+    }
+
+    @keyframes gdAutoBlink {
+      0%, 91%, 97%, 100% { transform: scaleY(0); }
+      94% { transform: scaleY(1); }
+    }
+
+    @keyframes gdAutoBlinkLash {
+      0%, 92%, 96.5%, 100% { opacity: 0; }
+      94% { opacity: 1; }
+    }
+
+    .gd-hero-clouds-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      display: block;
+    }
+
+    .gd-hero-bubble {
+      animation: gdBubbleFloat 5.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .gd-hero-bubble:nth-child(2n) {
+      animation-duration: 6.8s;
+      animation-delay: -1.8s;
+    }
+    .gd-hero-bubble:nth-child(3n) {
+      animation-duration: 4.9s;
+      animation-delay: -3.1s;
+    }
+
+    @keyframes gdBubbleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -10px, 0) scale(1.03); }
+    }
+
+    /* Scroll-Driven Word Blur Reveal Statement (below Hero) */
+    .gd-intro-section {
+      position: relative;
+      background-color: #141414;
+      color: #8C8C8C;
+      margin-top: -1px;
+      z-index: 8;
+    }
+
+    .gd-blur-reveal-text {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3.3vw, 2.75rem);
+      line-height: 1.44;
+      letter-spacing: -0.02em;
+      color: #8C8C8C;
+    }
+
+    .gd-blur-word {
+      display: inline-block;
+      margin-right: 0.26em;
+      will-change: opacity, filter, transform;
+      opacity: 0.14;
+      filter: blur(10px);
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .gd-blur-word.is-accent {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .gd-hero-wordmark-wrap {
+        padding-bottom: 24vh;
+      }
+      .gd-hero-title {
+        font-size: clamp(5.2rem, 25vw, 8.5rem);
+      }
+      .gd-hero-subtitle {
+        margin-right: 0;
+        align-self: center;
+        letter-spacing: 0.16em;
+      }
+      .gd-hero-character-stage {
+        width: clamp(290px, 84vw, 420px);
+        margin-bottom: 2vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gd-blur-word {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
     }
 
     /* Splash Intro Overlay */
@@ -455,73 +685,152 @@
   <main id="top" class="relative z-10">
 
     <!-- ==========================================
-         SECTION 1: HERO & 3D STUDIO RIG + 4 GENERATED VISUAL CRAFT PIECES
+         SECTION 1: ELECTRIC COBALT STREETWEAR 2D POINTER-PARALLAX HERO
          ========================================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 pb-16">
-      
-      <!-- Top Split: Direct Poster Typography + 3D Interactive Studio Canvas -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end pt-4 pb-14 rule-bottom">
-        
-        <!-- Left 6 Columns -->
-        <div class="lg:col-span-6 space-y-6 hero-stage-enter">
-          <p class="text-xs font-semibold text-cobalt">
-            Graphic Design, Retail Campaigns &amp; Visual Identity
+    <section id="hero" class="gd-hero" aria-label="ADT — A Graphic Designer">
+
+      <!-- Layer 1 (Deepest): Giant ADT Display Typography + Subtitle -->
+      <div class="gd-hero-wordmark-wrap" data-gd-parallax data-px="18" data-py="12">
+        <div class="gd-hero-wordmark-inner">
+          <h1 class="gd-hero-title">ADT</h1>
+          <p class="gd-hero-subtitle" data-gd-parallax data-px="6" data-py="4">
+            A GRAPHIC DESIGNER
           </p>
-
-          <h1 class="type-poster text-5xl sm:text-6xl xl:text-[68px] text-ink">
-            Bold visuals for campaigns and brands.
-          </h1>
-
-          <p class="text-base sm:text-lg text-inkMuted leading-relaxed max-w-[52ch]">
-            From campaign assets to visual identity work, I create clear, cohesive designs that stand out at a glance and reward a closer look.
-          </p>
-
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="#sony-campaigns" class="btn-press px-6 py-3.5 bg-ink hover:bg-cobalt text-white type-ui text-sm whitespace-nowrap inline-flex items-center gap-2">
-              <span>Explore Campaign Work</span>
-              <i class="ph-bold ph-arrow-down"></i>
-            </a>
-
-            <a href="./index.html" class="btn-press px-5 py-3.5 bg-sheet hover:bg-ink hover:text-white rule-box type-ui text-sm whitespace-nowrap inline-flex items-center gap-2">
-              <span>View UI/UX Portfolio</span>
-            </a>
-          </div>
         </div>
-
-        <!-- Right 6 Columns: 3D Interactive Studio Stage -->
-        <div class="lg:col-span-6 hero-stage-enter enter-delay-1">
-          <div id="creative-3d-frame" class="hero-3d-tilt relative overflow-hidden bg-sheet rule-box aspect-[4/3] sm:aspect-[5/4]">
-            <canvas id="creative-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
-
-            <!-- Top Controls Inside 3D Stage -->
-            <div data-frame-depth="8" class="frame-depth-layer absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-              <span class="px-3 py-1 bg-white/90 rule-box text-xs font-semibold text-ink">
-                Interactive 3D Object
-              </span>
-              <button type="button" onclick="replaySplash()" class="pointer-events-auto px-3 py-1 bg-ink hover:bg-cobalt text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
-                <i class="ph-bold ph-play"></i>
-                <span>Play Intro Video</span>
-              </button>
-            </div>
-
-            <!-- Bottom Controls Inside 3D Stage -->
-            <div data-frame-depth="10" class="frame-depth-layer absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-              <div class="px-3 py-1.5 bg-white/90 rule-box text-xs text-inkMuted">
-                Drag to rotate the prism and vector curves
-              </div>
-              <div class="flex gap-1.5 pointer-events-auto">
-                <button type="button" onclick="setCreativeMood(0)" class="w-6 h-6 bg-cobalt border border-white" aria-label="Palet Biru Kobalt"></button>
-                <button type="button" onclick="setCreativeMood(1)" class="w-6 h-6 bg-signal border border-white" aria-label="Palet Merah Sinyal"></button>
-                <button type="button" onclick="setCreativeMood(2)" class="w-6 h-6 bg-ink border border-white" aria-label="Palet Monokrom Hitam"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
+      <!-- Layer 2 (Back Clouds): Warm Cream / Sand Silhouettes -->
+      <div class="gd-hero-layer" style="z-index: 3;" data-gd-parallax data-px="-26" data-py="-14" aria-hidden="true">
+        <svg class="gd-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-90,-80 L135,-80 C165,-10 180,65 205,125 C255,195 248,295 214,375 C270,418 308,495 316,580 C385,590 455,632 495,700 C542,676 610,670 676,698 C725,718 762,762 782,812 L782,990 L-90,990 Z" fill="#F2E5C6"/>
+          <path d="M1530,-80 L1318,-80 C1272,-20 1236,52 1218,125 C1176,205 1172,300 1208,382 C1155,432 1126,506 1120,582 C1048,572 978,605 942,672 C886,650 818,655 765,705 C730,738 708,782 695,830 L695,990 L1530,990 Z" fill="#F2E5C6"/>
+          <circle cx="565" cy="775" r="115" fill="#F2E5C6"/>
+          <circle cx="888" cy="758" r="132" fill="#F2E5C6"/>
+          <circle cx="1040" cy="705" r="118" fill="#F2E5C6"/>
+          <circle cx="385" cy="725" r="126" fill="#F2E5C6"/>
+        </svg>
+      </div>
+
+      <!-- Layer 3 (Mid-Ground Subject): 2D Streetwear / Skena Character of Aditya with Interactive Eyes + Blink -->
+      <div class="gd-hero-character-wrap" data-gd-parallax data-px="-18" data-py="-10" data-rotate="2.4">
+        <div class="gd-hero-character-stage" id="gd-character-stage">
+          <img
+            src="./assets/character-aditya-skena-2d.png"
+            alt="2D streetwear illustrated character of Aditya Nugraha (ADT)"
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+            class="gd-hero-character"
+          />
+
+          <!-- Pixel-aligned Interactive Eye-Tracking & Blinking SVG Overlay (1024x1024) -->
+          <svg id="gd-hero-eyes" class="gd-hero-eyes-svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="gd-clip-eye-left">
+                <ellipse cx="383" cy="511.5" rx="23.5" ry="38.5" transform="rotate(-7 383 511.5)"/>
+              </clipPath>
+              <clipPath id="gd-clip-eye-right">
+                <ellipse cx="501.5" cy="481.5" rx="39" ry="45.5" transform="rotate(-7 501.5 481.5)"/>
+              </clipPath>
+              <radialGradient id="gd-iris-grad-left" cx="46%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#1A0904"/>
+                <stop offset="58%" stop-color="#3F1A0B"/>
+                <stop offset="100%" stop-color="#76381B"/>
+              </radialGradient>
+              <radialGradient id="gd-iris-grad-right" cx="46%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#1A0904"/>
+                <stop offset="58%" stop-color="#3F1A0B"/>
+                <stop offset="100%" stop-color="#76381B"/>
+              </radialGradient>
+              <linearGradient id="gd-sclera-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ECE3D8"/>
+                <stop offset="18%" stop-color="#FAF6F0"/>
+                <stop offset="100%" stop-color="#F6F0E6"/>
+              </linearGradient>
+              <linearGradient id="gd-eyelid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F5B37E"/>
+                <stop offset="75%" stop-color="#FAAE76"/>
+                <stop offset="100%" stop-color="#E59862"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Left Eye -->
+            <g clip-path="url(#gd-clip-eye-left)">
+              <ellipse cx="383" cy="511.5" rx="26" ry="41" transform="rotate(-7 383 511.5)" fill="url(#gd-sclera-grad)"/>
+              <g id="gd-pupil-left">
+                <ellipse cx="385" cy="510.5" rx="16" ry="23.5" transform="rotate(-6 385 510.5)" fill="url(#gd-iris-grad-left)"/>
+                <ellipse cx="385" cy="507.5" rx="8.5" ry="12.5" transform="rotate(-6 385 507.5)" fill="#130603"/>
+                <circle cx="378" cy="498.5" r="4.6" fill="#FFFDF9" opacity="0.95"/>
+                <circle cx="392" cy="521.5" r="2.1" fill="#FFE7D1" opacity="0.55"/>
+              </g>
+              <rect class="gd-eyelid" x="350" y="466" width="68" height="90" rx="8" fill="url(#gd-eyelid-grad)"/>
+              <path class="gd-eyelid-lash" d="M360,516 Q384,527 407,510" stroke="#4D2414" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Right Eye -->
+            <g clip-path="url(#gd-clip-eye-right)">
+              <ellipse cx="501.5" cy="481.5" rx="42" ry="48" transform="rotate(-7 501.5 481.5)" fill="url(#gd-sclera-grad)"/>
+              <g id="gd-pupil-right">
+                <ellipse cx="504.5" cy="481.5" rx="25.5" ry="28" transform="rotate(-6 504.5 481.5)" fill="url(#gd-iris-grad-right)"/>
+                <ellipse cx="504.5" cy="478.5" rx="13.5" ry="15" transform="rotate(-6 504.5 478.5)" fill="#130603"/>
+                <circle cx="494.5" cy="467.5" r="6.8" fill="#FFFDF9" opacity="0.95"/>
+                <circle cx="515.5" cy="494.5" r="3.1" fill="#FFE7D1" opacity="0.55"/>
+              </g>
+              <rect class="gd-eyelid" x="454" y="429" width="96" height="106" rx="10" fill="url(#gd-eyelid-grad)"/>
+              <path class="gd-eyelid-lash" d="M464,487 Q502,501 540,479" stroke="#4D2414" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layer 4 (Floating Accents): Cream Bubbles -->
+      <div class="gd-hero-layer" style="z-index: 5;" data-gd-parallax data-px="-44" data-py="-28" aria-hidden="true">
+        <svg class="gd-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="gd-hero-bubble" cx="242" cy="402" r="17" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="195" cy="472" r="30" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="255" cy="512" r="24" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="222" cy="575" r="56" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="448" cy="706" r="11" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="476" cy="724" r="18" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="436" cy="738" r="7" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1222" cy="182" r="15" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1245" cy="150" r="8" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1164" cy="524" r="14" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1240" cy="516" r="50" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1295" cy="466" r="26" fill="#FAF6DE"/>
+          <circle class="gd-hero-bubble" cx="1202" cy="552" r="22" fill="#FAF6DE"/>
+        </svg>
+      </div>
+
+      <!-- Layer 5 (Foreground Framing): Near-Black Cloud Silhouettes -->
+      <div class="gd-hero-layer" style="z-index: 6;" data-gd-parallax data-px="-38" data-py="-20" aria-hidden="true">
+        <svg class="gd-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-110,-90 L32,-90 C92,-25 148,55 162,155 C175,248 158,348 135,438 C196,472 248,542 256,625 C312,608 386,624 445,672 C502,718 544,775 592,832 C645,868 698,895 752,930 L752,1020 L-110,1020 Z" fill="#141414"/>
+          <path d="M1550,-90 L1412,-90 C1342,-22 1286,68 1268,170 C1252,262 1265,360 1296,448 C1242,488 1205,552 1192,625 C1126,612 1052,638 1002,702 C952,672 872,672 810,722 C755,766 720,825 688,895 L688,1020 L1550,1020 Z" fill="#141414"/>
+          <rect x="-110" y="885" width="1660" height="145" fill="#141414"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         SECTION 1B: INTRO STATEMENT (Scroll-Driven Word Blur Reveal)
+         ========================================== -->
+    <section id="intro-statement" class="gd-intro-section py-28 sm:py-36 lg:py-44 px-6 sm:px-10 lg:px-16" aria-label="Visual Design Statement">
+      <div class="max-w-5xl mx-auto">
+        <p id="gd-blur-reveal-text" class="gd-blur-reveal-text">
+          Bold <strong>Visuals</strong> For <strong>Campaigns</strong> And <strong>Brands.</strong> From Campaign <strong>Assets</strong> To <strong>Visual Identity</strong> Work, I Create Clear, Cohesive <strong>Designs</strong> That <strong>Stand Out</strong> At A Glance And <strong>Reward</strong> A Closer Look.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 1C: EXHIBITION CONTACT SHEET (4 Visual Craft Pieces)
+         ========================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-16">
       <!-- Bottom Exhibition Contact Sheet: 4 Generated Visual Craft Artworks with Parallax -->
-      <div class="pt-12 hero-stage-enter enter-delay-2">
+      <div class="pt-6 hero-stage-enter enter-delay-2">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <!-- Left Pair of Parallax Artwork Plates -->
@@ -1943,7 +2252,7 @@
 
           if (r === 2) {
             const pillW = Math.min(w * 0.76, ctx.measureText(word).width + 34);
-            ctx.fillStyle = '#881337';
+            ctx.fillStyle = '#1D35D1';
             ctx.fillRect(cx - pillW * 0.5 + shift * 0.35, y - rowH * 0.42, pillW, rowH * 0.84);
             ctx.fillStyle = '#FFFFFF';
           } else {
@@ -1956,7 +2265,7 @@
         // Registration crosshair reactive to cursor
         const rx = cx + px * w * 0.4;
         const ry = cy + py * h * 0.4;
-        ctx.strokeStyle = '#C42B4D';
+        ctx.strokeStyle = '#3B82F6';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.arc(rx, ry, 13, 0, Math.PI * 2);
@@ -1980,7 +2289,7 @@
           ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(w, g); ctx.stroke();
         }
 
-        const palette = ['#94A3B8', '#161316', '#C42B4D', '#881337'];
+        const palette = ['#94A3B8', '#161316', '#3B82F6', '#1D35D1'];
         for (let l = 0; l < 4; l++) {
           const yBase = h * 0.32 + l * (h * 0.09);
           const cp1x = w * 0.32 + Math.sin(t * 1.1 + l) * (w * 0.09) + px * 28;
@@ -2046,7 +2355,7 @@
         ctx.arc(0, 0, minD * 0.32, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#C42B4D';
+        ctx.fillStyle = '#3B82F6';
         ctx.beginPath(); ctx.arc(minD * 0.32, 0, 5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
@@ -2061,7 +2370,7 @@
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#881337';
+        ctx.fillStyle = '#1D35D1';
         ctx.fillRect(-s * 0.62, s * 0.18, s * 1.24, s * 0.16);
 
         ctx.fillStyle = '#FFFFFF';
@@ -2082,7 +2391,7 @@
         const cell = Math.min(cellW, cellH);
         const startX = cx - (cell * cols + gap * (cols - 1)) * 0.5;
         const startY = cy - (cell * rows + gap * (rows - 1)) * 0.5;
-        const colors = ['#161316', '#881337', '#C42B4D', '#FFFFFF'];
+        const colors = ['#161316', '#1D35D1', '#3B82F6', '#FFFFFF'];
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
@@ -2123,7 +2432,7 @@
         ctx.lineWidth = 1.5;
         ctx.strokeRect(startX, startY, stackW, h * 0.60);
 
-        const chipPalette = ['#881337', '#161316', '#C42B4D', '#525866'];
+        const chipPalette = ['#1D35D1', '#161316', '#3B82F6', '#525866'];
         const chipCount = 4;
         const chipR = Math.min(17, stackW * 0.08);
         const spacing = (stackW - 44) / chipCount;
@@ -2142,7 +2451,7 @@
         const swX = startX + stackW - swW - 22;
         const swY = startY + h * 0.31;
         roundedRectPath(ctx, swX, swY, swW, swH, swH * 0.5);
-        ctx.fillStyle = swProg > 0.5 ? '#881337' : '#161316';
+        ctx.fillStyle = swProg > 0.5 ? '#1D35D1' : '#161316';
         ctx.fill();
         ctx.fillStyle = '#FFFFFF';
         const knobX = swX + swH * 0.5 + swProg * (swW - swH);
@@ -2151,14 +2460,14 @@
         const eqX = startX + 22;
         for (let b = 0; b < 5; b++) {
           const barH = (0.3 + (Math.sin(t * 3.5 + b * 0.85) * 0.5 + 0.5) * 0.7) * (swH * 1.1);
-          ctx.fillStyle = b === 2 ? '#C42B4D' : '#881337';
+          ctx.fillStyle = b === 2 ? '#3B82F6' : '#1D35D1';
           ctx.fillRect(eqX + b * 14, swY + swH - barH, 8, barH);
         }
 
         const barY = startY + h * 0.49;
         ctx.fillStyle = '#E2E8F0';
         ctx.fillRect(startX + 22, barY, stackW - 44, 8);
-        ctx.fillStyle = '#881337';
+        ctx.fillStyle = '#1D35D1';
         ctx.fillRect(startX + 22, barY, (stackW - 44) * (0.25 + 0.65 * (Math.sin(t * 1.4) * 0.5 + 0.5)), 8);
 
       } else if (idx === 5) {
@@ -2167,8 +2476,8 @@
         ctx.fillRect(0, 0, w, h);
 
         const orbs = [
-          { col: '#881337', rx: w * 0.24, ry: h * 0.18, sp: 1.0, ph: 0 },
-          { col: '#C42B4D', rx: w * 0.28, ry: h * 0.22, sp: -0.8, ph: 2.1 },
+          { col: '#1D35D1', rx: w * 0.24, ry: h * 0.18, sp: 1.0, ph: 0 },
+          { col: '#3B82F6', rx: w * 0.28, ry: h * 0.22, sp: -0.8, ph: 2.1 },
           { col: '#60A5FA', rx: w * 0.18, ry: h * 0.26, sp: 1.3, ph: 4.2 }
         ];
 
@@ -2242,7 +2551,7 @@
             ctx.lineTo(isoX, topY + tileH);
             ctx.lineTo(isoX - tileW, topY);
             ctx.closePath();
-            ctx.fillStyle = wave > 0.62 ? '#881337' : (wave > 0.35 ? '#C42B4D' : '#38415E');
+            ctx.fillStyle = wave > 0.62 ? '#1D35D1' : (wave > 0.35 ? '#3B82F6' : '#38415E');
             ctx.fill();
           }
         }
@@ -2269,12 +2578,12 @@
         const c2x = padX + graphW * (0.35 - px * 0.12);
         const c2y = graphY;
 
-        ctx.strokeStyle = '#C42B4D';
+        ctx.strokeStyle = '#3B82F6';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(padX, graphY + graphH); ctx.lineTo(c1x, c1y); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(padX + graphW, graphY); ctx.lineTo(c2x, c2y); ctx.stroke();
 
-        ctx.strokeStyle = '#881337';
+        ctx.strokeStyle = '#1D35D1';
         ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(padX, graphY + graphH);
@@ -2289,7 +2598,7 @@
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(playX, graphY - 8); ctx.lineTo(playX, graphY + graphH + 8); ctx.stroke();
 
-        ctx.fillStyle = '#C42B4D';
+        ctx.fillStyle = '#3B82F6';
         ctx.fillRect(c1x - 4, c1y - 4, 8, 8);
         ctx.fillRect(c2x - 4, c2y - 4, 8, 8);
 
@@ -2298,7 +2607,7 @@
         ctx.fillRect(padX, railY - 3, graphW, 6);
 
         const objX = padX + ease * graphW;
-        ctx.fillStyle = '#881337';
+        ctx.fillStyle = '#1D35D1';
         ctx.fillRect(objX - 11, railY - 11, 22, 22);
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(objX - 4, railY - 4, 8, 8);
@@ -2554,6 +2863,197 @@
       }, { passive: true });
     })();
 
+    // 5b. Graphic Design Hero Pointer Parallax + Eye Tracking + Blinking
+    (function initGraphicHeroParallax() {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+
+      const layers = Array.from(hero.querySelectorAll('[data-gd-parallax]'));
+      const eyesSvg = document.getElementById('gd-hero-eyes');
+      const pupilLeft = document.getElementById('gd-pupil-left');
+      const pupilRight = document.getElementById('gd-pupil-right');
+      const charStage = document.getElementById('gd-character-stage');
+
+      if (eyesSvg && !prefersReducedMotion) {
+        function triggerBlink(isDouble) {
+          eyesSvg.classList.add('is-blinking');
+          setTimeout(function () {
+            eyesSvg.classList.remove('is-blinking');
+            if (isDouble) {
+              setTimeout(function () {
+                eyesSvg.classList.add('is-blinking');
+                setTimeout(function () {
+                  eyesSvg.classList.remove('is-blinking');
+                }, 125);
+              }, 130);
+            }
+          }, 130);
+        }
+        hero.addEventListener('click', function () {
+          triggerBlink(false);
+        });
+      }
+
+      if (!layers.length) return;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (prefersReducedMotion || !canHover) return;
+
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+      let eyeTargetX = 0, eyeTargetY = 0, eyeCurrentX = 0, eyeCurrentY = 0;
+      let frameId = null;
+
+      function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+
+      function render() {
+        currentX += (targetX - currentX) * 0.085;
+        currentY += (targetY - currentY) * 0.085;
+        eyeCurrentX += (eyeTargetX - eyeCurrentX) * 0.16;
+        eyeCurrentY += (eyeTargetY - eyeCurrentY) * 0.16;
+
+        layers.forEach(function (layer) {
+          const px = parseFloat(layer.getAttribute('data-px') || '0');
+          const py = parseFloat(layer.getAttribute('data-py') || '0');
+          const rot = parseFloat(layer.getAttribute('data-rotate') || '0');
+          const dx = (currentX * px).toFixed(2);
+          const dy = (currentY * py).toFixed(2);
+
+          if (rot !== 0) {
+            const deg = (currentX * rot).toFixed(2);
+            layer.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) rotate(' + deg + 'deg)';
+          } else {
+            layer.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0)';
+          }
+        });
+
+        if (pupilLeft && pupilRight) {
+          const lx = (eyeCurrentX * 8.5).toFixed(2);
+          const ly = (eyeCurrentY * 10.5).toFixed(2);
+          const rx = (eyeCurrentX * 13.5).toFixed(2);
+          const ry = (eyeCurrentY * 12.5).toFixed(2);
+          pupilLeft.setAttribute('transform', 'translate(' + lx + ' ' + ly + ')');
+          pupilRight.setAttribute('transform', 'translate(' + rx + ' ' + ry + ')');
+        }
+
+        const settled =
+          Math.abs(targetX - currentX) < 0.0015 &&
+          Math.abs(targetY - currentY) < 0.0015 &&
+          Math.abs(eyeTargetX - eyeCurrentX) < 0.0015 &&
+          Math.abs(eyeTargetY - eyeCurrentY) < 0.0015;
+        frameId = settled ? null : requestAnimationFrame(render);
+      }
+
+      function schedule() {
+        if (frameId === null) frameId = requestAnimationFrame(render);
+      }
+
+      window.addEventListener('pointermove', function (e) {
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom < 0) return;
+
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        targetX = clamp((e.clientX - cx) / (rect.width / 2));
+        targetY = clamp((e.clientY - cy) / (rect.height / 2));
+
+        if (charStage) {
+          const cRect = charStage.getBoundingClientRect();
+          const eyeCenterX = cRect.left + cRect.width * 0.44;
+          const eyeCenterY = cRect.top + cRect.height * 0.49;
+          const dx = e.clientX - eyeCenterX;
+          const dy = e.clientY - eyeCenterY;
+          const dist = Math.hypot(dx, dy);
+          const maxRadius = Math.max(260, Math.min(window.innerWidth, window.innerHeight) * 0.42);
+          const strength = Math.min(1, dist / maxRadius);
+          const angle = Math.atan2(dy, dx);
+          eyeTargetX = Math.cos(angle) * strength;
+          eyeTargetY = Math.sin(angle) * strength;
+        } else {
+          eyeTargetX = targetX;
+          eyeTargetY = targetY;
+        }
+        schedule();
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', function () {
+        targetX = 0;
+        targetY = 0;
+        eyeTargetX = 0;
+        eyeTargetY = 0;
+        schedule();
+      });
+    })();
+
+    // 5c. Graphic Design Intro Statement: Scroll-Driven Word Blur Reveal
+    (function initGraphicBlurReveal() {
+      const section = document.getElementById('intro-statement');
+      const container = document.getElementById('gd-blur-reveal-text');
+      if (!section || !container) return;
+
+      const tokens = [];
+      Array.from(container.childNodes).forEach(function (node) {
+        const isAccent = node.nodeType === 1 && node.tagName === 'STRONG';
+        const rawText = node.textContent || '';
+        rawText.trim().split(/\s+/).filter(Boolean).forEach(function (word) {
+          tokens.push({ word: word, isAccent: isAccent });
+        });
+      });
+
+      container.textContent = '';
+      const wordEls = tokens.map(function (t) {
+        const span = document.createElement('span');
+        span.className = t.isAccent ? 'gd-blur-word is-accent' : 'gd-blur-word';
+        span.textContent = t.word;
+        container.appendChild(span);
+        return span;
+      });
+
+      if (prefersReducedMotion || !wordEls.length) {
+        wordEls.forEach(function (el) {
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+          el.style.transform = 'none';
+        });
+        return;
+      }
+
+      let ticking = false;
+      function updateReveal() {
+        ticking = false;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const start = vh * 0.88;
+        const end = vh * 0.24;
+        const rawProgress = (start - rect.top) / (start - end);
+        const progress = Math.max(0, Math.min(1, rawProgress));
+
+        const total = wordEls.length;
+        const windowSize = 0.22;
+
+        for (let i = 0; i < total; i++) {
+          const wordStart = (i / total) * (1 - windowSize);
+          const wp = Math.max(0, Math.min(1, (progress - wordStart) / windowSize));
+          const opacity = (0.12 + wp * 0.88).toFixed(3);
+          const blur = ((1 - wp) * 10).toFixed(2);
+          const y = ((1 - wp) * 6).toFixed(2);
+          const el = wordEls[i];
+          el.style.opacity = opacity;
+          el.style.filter = blur === '0.00' ? 'none' : 'blur(' + blur + 'px)';
+          el.style.transform = 'translate3d(0, ' + y + 'px, 0)';
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateReveal);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateReveal();
+    })();
+
     // 6. Three.js 3D Studio Stage (Cobalt, Signal Red & Pure Ink Print Rig)
     let setMoodFn = null;
     function setCreativeMood(idx) {
@@ -2593,7 +3093,7 @@
       scene.add(studioGroup);
 
       const prismMat = new THREE.MeshPhysicalMaterial({
-        color: 0x881337,
+        color: 0x1D35D1,
         roughness: 0.16,
         metalness: 0.18,
         clearcoat: 1.0,
@@ -2614,7 +3114,7 @@
       });
 
       const signalMat = new THREE.MeshStandardMaterial({
-        color: 0xC42B4D,
+        color: 0x3B82F6,
         roughness: 0.3,
         metalness: 0.2
       });
@@ -2687,18 +3187,18 @@
       keyLight.position.set(4, 6, 5);
       scene.add(keyLight);
 
-      const cobaltLight = new THREE.PointLight(0x881337, 2.2, 12);
+      const cobaltLight = new THREE.PointLight(0x1D35D1, 2.2, 12);
       cobaltLight.position.set(-3, -2, 4);
       scene.add(cobaltLight);
 
-      const rimLight = new THREE.PointLight(0xC42B4D, 1.4, 12);
+      const rimLight = new THREE.PointLight(0x3B82F6, 1.4, 12);
       rimLight.position.set(3, -3, -2);
       scene.add(rimLight);
 
       const moods = [
-        { primary: 0x881337, accent: 0xC42B4D },
-        { primary: 0xC42B4D, accent: 0x881337 },
-        { primary: 0x161316, accent: 0x881337 }
+        { primary: 0x1D35D1, accent: 0x3B82F6 },
+        { primary: 0x3B82F6, accent: 0x1D35D1 },
+        { primary: 0x161316, accent: 0x1D35D1 }
       ];
       setMoodFn = function (idx) {
         const cfg = moods[idx] || moods[0];
