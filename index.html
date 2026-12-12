@@ -586,6 +586,46 @@
       opacity: 1;
     }
 
+    /* Scroll-Triggered Word-by-Word Blur Reveal Section (below Hero) */
+    .adt-intro-section {
+      position: relative;
+      background-color: #141414;
+      color: #8C8C8C;
+      margin-top: -1px;
+      z-index: 8;
+    }
+
+    .blur-reveal-text {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3.3vw, 2.75rem);
+      line-height: 1.44;
+      letter-spacing: -0.02em;
+      color: #8C8C8C;
+    }
+
+    .blur-word {
+      display: inline-block;
+      margin-right: 0.26em;
+      will-change: opacity, filter, transform;
+      opacity: 0.14;
+      filter: blur(10px);
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .blur-word.is-accent {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blur-word {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+
     @keyframes adtAutoBlink {
       0%, 91%, 97%, 100% { transform: scaleY(0); }
       94% { transform: scaleY(1); }
@@ -1051,6 +1091,17 @@
         </svg>
       </div>
 
+    </section>
+
+    <!-- ==========================================
+         SECTION 1B: INTRO STATEMENT (Scroll-Driven Word Blur Reveal)
+         ========================================== -->
+    <section id="intro-statement" class="adt-intro-section py-28 sm:py-36 lg:py-44 px-6 sm:px-10 lg:px-16" aria-label="Design Philosophy">
+      <div class="max-w-5xl mx-auto">
+        <p id="blur-reveal-text" class="blur-reveal-text">
+          Thoughtful <strong>Interfaces.</strong> Purposeful <strong>Motion.</strong> Better <strong>Digital Experiences.</strong> I Create Intuitive <strong>UI/UX,</strong> Campaign <strong>Microsites,</strong> And Expressive <strong>Motion Systems</strong> That Make Every <strong>Digital Experience</strong> Feel Effortless.
+        </p>
+      </div>
     </section>
 
     <!-- ==========================================
@@ -2995,6 +3046,79 @@
         eyeTargetY = 0;
         schedule();
       });
+    })();
+
+    // 5c. Intro Statement: Scroll-Linked Word-by-Word Blur-to-Sharp Reveal
+    (function initBlurScrollReveal() {
+      const section = document.getElementById('intro-statement');
+      const container = document.getElementById('blur-reveal-text');
+      if (!section || !container) return;
+
+      // Tokenize child nodes into individual word spans while preserving <strong> accent words
+      const tokens = [];
+      Array.from(container.childNodes).forEach(function (node) {
+        const isAccent = node.nodeType === 1 && node.tagName === 'STRONG';
+        const rawText = node.textContent || '';
+        rawText.trim().split(/\s+/).filter(Boolean).forEach(function (word) {
+          tokens.push({ word: word, isAccent: isAccent });
+        });
+      });
+
+      container.textContent = '';
+      const wordEls = tokens.map(function (t) {
+        const span = document.createElement('span');
+        span.className = t.isAccent ? 'blur-word is-accent' : 'blur-word';
+        span.textContent = t.word;
+        container.appendChild(span);
+        return span;
+      });
+
+      if (prefersReducedMotion || !wordEls.length) {
+        wordEls.forEach(function (el) {
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+          el.style.transform = 'none';
+        });
+        return;
+      }
+
+      let ticking = false;
+      function updateReveal() {
+        ticking = false;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        // Progress goes 0 -> 1 as section moves from entering bottom (0.88*vh) to center-upper (0.28*vh)
+        const start = vh * 0.88;
+        const end = vh * 0.24;
+        const rawProgress = (start - rect.top) / (start - end);
+        const progress = Math.max(0, Math.min(1, rawProgress));
+
+        const total = wordEls.length;
+        const windowSize = 0.22;
+
+        for (let i = 0; i < total; i++) {
+          const wordStart = (i / total) * (1 - windowSize);
+          const wp = Math.max(0, Math.min(1, (progress - wordStart) / windowSize));
+          const opacity = (0.12 + wp * 0.88).toFixed(3);
+          const blur = ((1 - wp) * 10).toFixed(2);
+          const y = ((1 - wp) * 6).toFixed(2);
+          const el = wordEls[i];
+          el.style.opacity = opacity;
+          el.style.filter = blur === '0.00' ? 'none' : 'blur(' + blur + 'px)';
+          el.style.transform = 'translate3d(0, ' + y + 'px, 0)';
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateReveal);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateReveal();
     })();
 
     // 6. Interactive Three.js 3D Emblem & Discipline Sculptures (ADT 3D, UI/UX, Motion, Graphic, AI)
