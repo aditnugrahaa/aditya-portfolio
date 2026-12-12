@@ -214,7 +214,7 @@
   <link rel="preconnect" href="https://framerusercontent.com" crossorigin>
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@800;900&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
@@ -451,6 +451,196 @@
       will-change: transform;
     }
 
+    /* Full-bleed Pointer-Parallax Illustrated Hero */
+    .adt-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      height: 100dvh;
+      max-height: 980px;
+      background: radial-gradient(75% 70% at 50% 42%, #A63C32 0%, #8E3128 58%, #77251E 100%);
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .adt-hero-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .adt-hero-wordmark-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: clamp(120px, 24dvh, 240px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .adt-hero-wordmark-inner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      width: fit-content;
+      max-width: 78vw;
+    }
+
+    .adt-hero-title {
+      text-align: center;
+      font-family: 'Orbitron', 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5.5rem, min(17.5vw, 25dvh), 16.5rem);
+      line-height: 0.86;
+      letter-spacing: 0.13em;
+      color: #6B1F19;
+      opacity: 0.92;
+      margin: 0;
+      padding-left: 0.13em;
+      text-shadow: 0 12px 32px rgba(64, 15, 11, 0.22);
+    }
+
+    .adt-hero-subtitle {
+      margin-top: clamp(0.45rem, 1.1dvh, 0.95rem);
+      margin-right: -1.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.66rem, min(0.92vw, 1.55dvh), 0.92rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250, 232, 220, 0.82);
+      white-space: nowrap;
+    }
+
+    .adt-hero-character-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .adt-hero-character-stage {
+      position: relative;
+      width: clamp(320px, 44vw, 600px);
+      aspect-ratio: 1 / 1;
+      max-height: 82dvh;
+      max-width: 82dvh;
+      margin-bottom: -2.5vh;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 20px 36px rgba(34, 8, 6, 0.32));
+      will-change: transform;
+    }
+
+    .adt-hero-character {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .adt-hero-eyes-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+
+    .adt-eyelid {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      transform: scaleY(0);
+      animation: adtAutoBlink 4.6s ease-in-out infinite;
+      transition: transform 0.095s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .adt-hero-eyes-svg.is-blinking .adt-eyelid {
+      animation: none;
+      transform: scaleY(1);
+    }
+
+    .adt-eyelid-lash {
+      opacity: 0;
+      animation: adtAutoBlinkLash 4.6s ease-in-out infinite;
+      transition: opacity 0.08s ease;
+    }
+
+    .adt-hero-eyes-svg.is-blinking .adt-eyelid-lash {
+      animation: none;
+      opacity: 1;
+    }
+
+    @keyframes adtAutoBlink {
+      0%, 91%, 97%, 100% { transform: scaleY(0); }
+      94% { transform: scaleY(1); }
+    }
+
+    @keyframes adtAutoBlinkLash {
+      0%, 92%, 96.5%, 100% { opacity: 0; }
+      94% { opacity: 1; }
+    }
+
+    .adt-hero-clouds-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      display: block;
+    }
+
+    .adt-hero-bubble {
+      animation: adtBubbleFloat 5.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .adt-hero-bubble:nth-child(2n) {
+      animation-duration: 6.8s;
+      animation-delay: -1.8s;
+    }
+    .adt-hero-bubble:nth-child(3n) {
+      animation-duration: 4.9s;
+      animation-delay: -3.1s;
+    }
+
+    @keyframes adtBubbleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -10px, 0) scale(1.03); }
+    }
+
+    @media (max-width: 640px) {
+      .adt-hero-wordmark-wrap {
+        padding-bottom: 24vh;
+      }
+      .adt-hero-title {
+        font-size: clamp(5.2rem, 25vw, 8.5rem);
+      }
+      .adt-hero-subtitle {
+        margin-right: 0;
+        align-self: center;
+        letter-spacing: 0.16em;
+      }
+      .adt-hero-character-stage {
+        width: clamp(290px, 84vw, 420px);
+        margin-bottom: 2vh;
+      }
+    }
+
     /* Scroll-driven parallax (CSS only, no scroll listeners). Progressive enhancement. */
     @keyframes scrollDriftSlow {
       from { translate: 0 0; }
@@ -666,10 +856,10 @@
        NAVIGATION (Single-Line, Height <= 72px)
        ========================================== -->
   <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 lg:px-10">
-    <nav class="max-w-7xl mx-auto h-16 glass-surface rounded-full px-4 sm:px-6 flex items-center justify-between gap-4">
+    <nav class="max-w-7xl mx-auto h-16 glass-surface rounded-full px-3.5 sm:px-5 lg:px-6 flex items-center justify-between gap-3 lg:gap-4 overflow-hidden">
       
       <!-- Brand Identity + Original ADT Sword Monogram -->
-      <a href="#hero" class="flex items-center gap-3 group rounded-full">
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group rounded-full flex-shrink-0">
         <div class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 ring-1 ring-white/20 group-hover:ring-[#FF6D29] transition-transform duration-300 group-hover:scale-105">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="w-full h-full" aria-label="ADT Monogram">
             <circle cx="250" cy="250" r="236" fill="#161316" stroke="rgba(255,109,41,0.55)" stroke-width="12"/>
@@ -685,20 +875,20 @@
             </g>
           </svg>
         </div>
-        <span class="font-display font-bold text-sm sm:text-base tracking-tight whitespace-nowrap">
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight whitespace-nowrap lg:hidden xl:inline">
           ADITYA NUGRAHA
         </span>
       </a>
 
       <!-- Primary Links -->
-      <ul class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-300">
+      <ul class="hidden lg:flex items-center gap-3 xl:gap-6 text-xs font-medium text-slate-600 dark:text-slate-300 min-w-0">
         <li><a href="#work" class="hover:text-[#C2410C] dark:hover:text-[#FF6D29] transition-colors whitespace-nowrap">Selected Work</a></li>
         <li><a href="#own-product" class="hover:text-[#C2410C] dark:hover:text-[#FF6D29] transition-colors whitespace-nowrap">ADT Motion</a></li>
         <li><a href="#capabilities" class="hover:text-[#C2410C] dark:hover:text-[#FF6D29] transition-colors whitespace-nowrap">Capabilities</a></li>
         <li><a href="./articles.html" class="hover:text-[#C2410C] dark:hover:text-[#FF6D29] transition-colors whitespace-nowrap">Articles</a></li>
         <li><a href="#contact" class="hover:text-[#C2410C] dark:hover:text-[#FF6D29] transition-colors whitespace-nowrap">Contact</a></li>
-        <li>
-          <a href="./graphic-design.html" class="nav-pill magnetic-btn whitespace-nowrap" aria-label="Graphic Design portfolio">
+        <li class="flex-shrink-0">
+          <a href="./graphic-design.html" class="nav-pill whitespace-nowrap" aria-label="Graphic Design portfolio">
             <i class="ph-bold ph-pen-nib nav-pill-icon"></i>
             <span class="nav-pill-label">
               <span class="nav-pill-text">Graphic Design</span>
@@ -710,12 +900,12 @@
       </ul>
 
       <!-- Right Controls: Theme Switcher + Single Primary Contact CTA -->
-      <div class="flex items-center gap-2.5">
-        <button id="theme-toggle" type="button" class="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center text-sm hover:border-[#C2410C] dark:hover:border-[#FF6D29] transition-colors" aria-label="Toggle color theme">
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+        <button id="theme-toggle" type="button" class="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center text-sm hover:border-[#C2410C] dark:hover:border-[#FF6D29] transition-colors flex-shrink-0" aria-label="Toggle color theme">
           <i id="theme-icon" class="ph-bold ph-moon"></i>
         </button>
 
-        <a href="https://www.linkedin.com/in/aditya-nugraha-74816020a" target="_blank" rel="noopener noreferrer" class="btn-tactile magnetic-btn px-4 sm:px-5 py-2 rounded-full bg-[#C2410C] dark:bg-[#FF6D29] text-white dark:text-[#161316] text-xs font-bold whitespace-nowrap">
+        <a href="https://www.linkedin.com/in/aditya-nugraha-74816020a" target="_blank" rel="noopener noreferrer" class="btn-tactile px-3.5 sm:px-5 py-2 rounded-full bg-[#C2410C] dark:bg-[#FF6D29] text-white dark:text-[#161316] text-xs font-bold whitespace-nowrap flex-shrink-0">
           Start a Conversation
         </a>
       </div>
@@ -726,168 +916,141 @@
   <main class="relative z-10">
 
     <!-- ==========================================
-         SECTION 1: ASYMMETRIC SPLIT HERO + INTERACTIVE 3D STAGE
-         (Max 4 text elements, pt-24 cap, min-h-[100dvh])
+         SECTION 1: ILLUSTRATED 2D CHARACTER & POINTER-PARALLAX HERO
          ========================================== -->
-    <section id="hero" class="min-h-[100dvh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 pb-12 flex items-center">
-      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        
-        <!-- Left 7 Columns: Strict 4-Element Hero Stack -->
-        <div class="lg:col-span-7 space-y-6 reveal scroll-drift-fast">
-          
-          <!-- 1. Role Pill (Sentence case, no tracked-out all-caps) -->
-          <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#C2410C]/10 dark:bg-[#FF6D29]/10 border border-[#C2410C]/30 dark:border-[#FF6D29]/30">
-            <span class="text-xs font-semibold text-[#C2410C] dark:text-[#FF6D29]">
-              UI/UX &amp; Motion Designer
-            </span>
-          </div>
+    <section id="hero" class="adt-hero" aria-label="ADT — A Creative Designer">
 
-          <!-- 2. Headline (No single-word colored italic accent) -->
-          <h1 class="font-display font-extrabold text-4xl sm:text-6xl xl:text-[62px] tracking-tighter leading-[1.06] pb-1">
-            Thoughtful interfaces. Purposeful motion. Better digital experiences.
-          </h1>
-
-          <!-- 3. Subtext -->
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-[54ch]">
-            I create intuitive UI/UX, campaign microsites, and purposeful motion for engaging digital experiences.
+      <!-- Layer 1 (Deepest): Giant ADT Display Typography + Subtitle -->
+      <div class="adt-hero-wordmark-wrap" data-hero-parallax data-px="18" data-py="12">
+        <div class="adt-hero-wordmark-inner">
+          <h1 class="adt-hero-title">ADT</h1>
+          <p class="adt-hero-subtitle" data-hero-parallax data-px="6" data-py="4">
+            A CREATIVE DESIGNER
           </p>
-
-          <!-- 4. CTAs (1 Primary + 1 Secondary, no wrap) -->
-          <div class="pt-2 flex flex-wrap items-center gap-3.5">
-            <a href="#work" class="btn-tactile magnetic-btn px-7 py-3.5 rounded-full bg-[#C2410C] dark:bg-[#FF6D29] text-white dark:text-[#161316] font-display font-bold text-sm whitespace-nowrap inline-flex items-center gap-2 shadow-lg">
-              <span>Selected Work</span>
-              <i class="ph-bold ph-arrow-down-right"></i>
-            </a>
-
-            <a href="./graphic-design.html" class="btn-tactile magnetic-btn px-6 py-3.5 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/15 font-sans font-semibold text-sm whitespace-nowrap inline-flex items-center gap-2">
-              <span>Graphic Design</span>
-              <i class="ph-bold ph-arrow-up-right"></i>
-            </a>
-          </div>
-
         </div>
-
-        <!-- Right 5 Columns: Interactive 3D WebGL & Portrait Spatial Stage -->
-        <div class="lg:col-span-5 reveal delay-1 scroll-drift-slow">
-          <div id="hero-stage-card" class="bento-card parallax-card rounded-2xl p-4 sm:p-5 shadow-2xl">
-            
-            <!-- Stage Mode Switcher Header -->
-            <div data-depth="4" class="parallax-layer flex items-center justify-between pb-3 mb-3 border-b border-black/10 dark:border-white/10 relative z-20 gap-2">
-              <div class="flex items-center gap-1 bg-black/5 dark:bg-obsidian p-1 rounded-full border border-black/10 dark:border-white/10">
-                <button type="button" id="tab-3d" onclick="switchStageView('3d')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all bg-[#C2410C] dark:bg-[#FF6D29] text-white dark:text-[#161316]">
-                  3D Interactive
-                </button>
-                <button type="button" id="tab-portrait" onclick="switchStageView('portrait')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-black dark:hover:text-white">
-                  Portrait
-                </button>
-              </div>
-
-              <span id="mesh-badge" class="font-medium text-[11px] px-2.5 py-1 rounded-md bg-[#C2410C]/10 dark:bg-[#FF6D29]/10 text-[#C2410C] dark:text-[#FF6D29]">
-                ADT 3D Emblem
-              </span>
-            </div>
-
-            <!-- 5 Discipline 3D Selector Pills (ADT 3D, UI/UX, Motion, Graphic, AI) -->
-            <div id="discipline-3d-tabs" data-depth="8" class="parallax-layer grid grid-cols-5 gap-1.5 mb-3 relative z-20">
-              <button type="button" onclick="select3DMode(0)" data-mode-btn="0" class="mode-3d-btn px-1.5 py-1.5 rounded-xl font-medium text-[11px] transition-all flex items-center justify-center gap-1 bg-[#C2410C] dark:bg-[#FF6D29] text-white dark:text-[#161316]">
-                <i class="ph-bold ph-cube hidden sm:inline"></i>
-                <span>ADT 3D</span>
-              </button>
-              <button type="button" onclick="select3DMode(1)" data-mode-btn="1" class="mode-3d-btn px-1.5 py-1.5 rounded-xl font-medium text-[11px] transition-all flex items-center justify-center gap-1 bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-[#FF6D29] border border-transparent">
-                <i class="ph-bold ph-layout hidden sm:inline"></i>
-                <span>UI/UX</span>
-              </button>
-              <button type="button" onclick="select3DMode(2)" data-mode-btn="2" class="mode-3d-btn px-1.5 py-1.5 rounded-xl font-medium text-[11px] transition-all flex items-center justify-center gap-1 bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-[#FF6D29] border border-transparent">
-                <i class="ph-bold ph-waveform hidden sm:inline"></i>
-                <span>Motion</span>
-              </button>
-              <button type="button" onclick="select3DMode(3)" data-mode-btn="3" class="mode-3d-btn px-1.5 py-1.5 rounded-xl font-medium text-[11px] transition-all flex items-center justify-center gap-1 bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-[#FF6D29] border border-transparent">
-                <i class="ph-bold ph-pen-nib hidden sm:inline"></i>
-                <span>Graphic</span>
-              </button>
-              <button type="button" onclick="select3DMode(4)" data-mode-btn="4" class="mode-3d-btn px-1.5 py-1.5 rounded-xl font-medium text-[11px] transition-all flex items-center justify-center gap-1 bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-[#FF6D29] border border-transparent">
-                <i class="ph-bold ph-cpu hidden sm:inline"></i>
-                <span>AI</span>
-              </button>
-            </div>
-
-            <!-- Interactive Viewport Container -->
-            <div data-depth="-12" class="parallax-layer relative rounded-2xl overflow-hidden aspect-square bg-[#E6EAF0] dark:bg-[#08090C] border border-black/10 dark:border-white/10 transition-colors duration-300">
-              
-              <!-- View A: Interactive Three.js 3D WebGL Canvas + Mini Portrait Badge -->
-              <div id="view-3d" class="absolute inset-0 w-full h-full">
-                <canvas id="hero-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
-
-                <!-- Floating Identity Pill inside 3D Stage (adapts to light / dark) -->
-                <div class="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/95 dark:bg-[#161316]/95 border border-black/10 dark:border-white/15 pointer-events-auto transition-colors duration-300">
-                  <div class="flex items-center gap-2.5">
-                    <img 
-                      src="./assets/portrait-aditya.jpeg" 
-                      alt="Aditya Nugraha" 
-                      width="40"
-                      height="40"
-                      fetchpriority="high"
-                      decoding="async"
-                      class="w-10 h-10 rounded-lg object-cover border border-[#C2410C]/50 dark:border-[#FF6D29]/50 cursor-pointer"
-                      onclick="switchStageView('portrait')"
-                    />
-                    <div>
-                      <div class="font-display font-bold text-slate-900 dark:text-white text-sm leading-tight">Aditya Nugraha</div>
-                      <div class="font-medium text-[11px] text-[#C2410C] dark:text-[#FF6D29]">Drag or hover 3D mesh</div>
-                    </div>
-                  </div>
-                  <button type="button" onclick="switchStageView('portrait')" class="px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-[#C2410C] dark:hover:bg-[#FF6D29] hover:text-white dark:hover:text-[#161316] text-slate-900 dark:text-white text-xs font-semibold transition-colors whitespace-nowrap">
-                    Photo
-                  </button>
-                </div>
-              </div>
-
-              <!-- View B: Full High-Res Designer Portrait -->
-              <div id="view-portrait" class="absolute inset-0 w-full h-full hidden">
-                <img 
-                  src="./assets/portrait-aditya.jpeg" 
-                  alt="Aditya Nugraha, UI/UX &amp; Motion Designer" 
-                  width="1254"
-                  height="1254"
-                  loading="lazy"
-                  decoding="async"
-                  class="w-full h-full object-cover object-center"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#161316]/90 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 p-3 rounded-xl bg-[#161316]/95 border border-white/15">
-                  <div>
-                    <div class="font-display font-bold text-white text-sm">Aditya Nugraha</div>
-                    <div class="text-xs text-[#FF6D29]">@aditt.yya</div>
-                  </div>
-                  <button type="button" onclick="switchStageView('3d')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#FF6D29] hover:text-[#161316] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="ph-bold ph-cube"></i>
-                    <span>3D Interactive</span>
-                  </button>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Stage Bottom Social Bar -->
-            <div data-depth="5" class="parallax-layer mt-3 pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 relative z-20">
-              <span class="font-mono">Tangerang / Remote</span>
-              <div class="flex items-center gap-2">
-                <a href="https://www.linkedin.com/in/aditya-nugraha-74816020a" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#C2410C] dark:hover:bg-[#FF6D29] hover:text-white dark:hover:text-[#161316] flex items-center justify-center transition-colors" aria-label="LinkedIn">
-                  <i class="ph-fill ph-linkedin-logo text-base"></i>
-                </a>
-                <a href="https://www.instagram.com/aditt.yya/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#C2410C] dark:hover:bg-[#FF6D29] hover:text-white dark:hover:text-[#161316] flex items-center justify-center transition-colors" aria-label="Instagram">
-                  <i class="ph-fill ph-instagram-logo text-base"></i>
-                </a>
-                <a href="https://www.facebook.com/nugrahadityya2/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#C2410C] dark:hover:bg-[#FF6D29] hover:text-white dark:hover:text-[#161316] flex items-center justify-center transition-colors" aria-label="Facebook">
-                  <i class="ph-fill ph-facebook-logo text-base"></i>
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
       </div>
+
+      <!-- Layer 2 (Back Clouds): Warm Sand / Tan Silhouettes -->
+      <div class="adt-hero-layer" style="z-index: 3;" data-hero-parallax data-px="-26" data-py="-14" aria-hidden="true">
+        <svg class="adt-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Warm Sand Cloud Framing -->
+          <path d="M-90,-80 L135,-80 C165,-10 180,65 205,125 C255,195 248,295 214,375 C270,418 308,495 316,580 C385,590 455,632 495,700 C542,676 610,670 676,698 C725,718 762,762 782,812 L782,990 L-90,990 Z" fill="#E9C485"/>
+          <!-- Right Warm Sand Cloud Framing -->
+          <path d="M1530,-80 L1318,-80 C1272,-20 1236,52 1218,125 C1176,205 1172,300 1208,382 C1155,432 1126,506 1120,582 C1048,572 978,605 942,672 C886,650 818,655 765,705 C730,738 708,782 695,830 L695,990 L1530,990 Z" fill="#E9C485"/>
+          <!-- Center-Bottom Sand Cloud Cushion behind Character -->
+          <circle cx="565" cy="775" r="115" fill="#E9C485"/>
+          <circle cx="888" cy="758" r="132" fill="#E9C485"/>
+          <circle cx="1040" cy="705" r="118" fill="#E9C485"/>
+          <circle cx="385" cy="725" r="126" fill="#E9C485"/>
+        </svg>
+      </div>
+
+      <!-- Layer 3 (Mid-Ground Subject): 2D Illustrated Character of Aditya with Interactive Eyes + Blink -->
+      <div class="adt-hero-character-wrap" data-hero-parallax data-px="-18" data-py="-10" data-rotate="2.4">
+        <div class="adt-hero-character-stage" id="adt-character-stage">
+          <img
+            src="./assets/character-aditya-2d.png"
+            alt="2D illustrated character of Aditya Nugraha (ADT)"
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+            class="adt-hero-character"
+          />
+
+          <!-- Pixel-aligned Interactive Eye-Tracking & Blinking SVG Overlay (1024x1024) -->
+          <svg id="adt-hero-eyes" class="adt-hero-eyes-svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="adt-clip-eye-left">
+                <ellipse cx="385" cy="511" rx="23.5" ry="38.5" transform="rotate(-7 385 511)"/>
+              </clipPath>
+              <clipPath id="adt-clip-eye-right">
+                <ellipse cx="503" cy="482" rx="39" ry="45.5" transform="rotate(-7 503 482)"/>
+              </clipPath>
+              <radialGradient id="adt-iris-grad-left" cx="46%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#1A0904"/>
+                <stop offset="58%" stop-color="#3F1A0B"/>
+                <stop offset="100%" stop-color="#76381B"/>
+              </radialGradient>
+              <radialGradient id="adt-iris-grad-right" cx="46%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#1A0904"/>
+                <stop offset="58%" stop-color="#3F1A0B"/>
+                <stop offset="100%" stop-color="#76381B"/>
+              </radialGradient>
+              <linearGradient id="adt-sclera-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ECE3D8"/>
+                <stop offset="18%" stop-color="#FAF6F0"/>
+                <stop offset="100%" stop-color="#F6F0E6"/>
+              </linearGradient>
+              <linearGradient id="adt-eyelid-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F5B37E"/>
+                <stop offset="75%" stop-color="#FAAE76"/>
+                <stop offset="100%" stop-color="#E59862"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Left Eye (viewer's left) -->
+            <g clip-path="url(#adt-clip-eye-left)">
+              <ellipse cx="385" cy="511" rx="26" ry="41" transform="rotate(-7 385 511)" fill="url(#adt-sclera-grad)"/>
+              <g id="adt-pupil-left">
+                <ellipse cx="387" cy="510" rx="16" ry="23.5" transform="rotate(-6 387 510)" fill="url(#adt-iris-grad-left)"/>
+                <ellipse cx="387" cy="507" rx="8.5" ry="12.5" transform="rotate(-6 387 507)" fill="#130603"/>
+                <circle cx="380" cy="498" r="4.6" fill="#FFFDF9" opacity="0.95"/>
+                <circle cx="394" cy="521" r="2.1" fill="#FFE7D1" opacity="0.55"/>
+              </g>
+              <rect class="adt-eyelid" x="352" y="466" width="68" height="90" rx="8" fill="url(#adt-eyelid-grad)"/>
+              <path class="adt-eyelid-lash" d="M362,516 Q386,527 409,510" stroke="#4D2414" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Right Eye (viewer's right) -->
+            <g clip-path="url(#adt-clip-eye-right)">
+              <ellipse cx="503" cy="482" rx="42" ry="48" transform="rotate(-7 503 482)" fill="url(#adt-sclera-grad)"/>
+              <g id="adt-pupil-right">
+                <ellipse cx="506" cy="482" rx="25.5" ry="28" transform="rotate(-6 506 482)" fill="url(#adt-iris-grad-right)"/>
+                <ellipse cx="506" cy="479" rx="13.5" ry="15" transform="rotate(-6 506 479)" fill="#130603"/>
+                <circle cx="496" cy="468" r="6.8" fill="#FFFDF9" opacity="0.95"/>
+                <circle cx="517" cy="495" r="3.1" fill="#FFE7D1" opacity="0.55"/>
+              </g>
+              <rect class="adt-eyelid" x="456" y="430" width="96" height="106" rx="10" fill="url(#adt-eyelid-grad)"/>
+              <path class="adt-eyelid-lash" d="M466,488 Q504,502 542,480" stroke="#4D2414" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Layer 4 (Floating Accents): Cream Bubbles -->
+      <div class="adt-hero-layer" style="z-index: 5;" data-hero-parallax data-px="-44" data-py="-28" aria-hidden="true">
+        <svg class="adt-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Bubble Cluster -->
+          <circle class="adt-hero-bubble" cx="242" cy="402" r="17" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="195" cy="472" r="30" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="255" cy="512" r="24" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="222" cy="575" r="56" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="448" cy="706" r="11" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="476" cy="724" r="18" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="436" cy="738" r="7" fill="#FAF6DE"/>
+          <!-- Right Bubble Cluster -->
+          <circle class="adt-hero-bubble" cx="1222" cy="182" r="15" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="1245" cy="150" r="8" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="1164" cy="524" r="14" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="1240" cy="516" r="50" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="1295" cy="466" r="26" fill="#FAF6DE"/>
+          <circle class="adt-hero-bubble" cx="1202" cy="552" r="22" fill="#FAF6DE"/>
+        </svg>
+      </div>
+
+      <!-- Layer 5 (Foreground Framing): Near-Black Cloud Silhouettes -->
+      <div class="adt-hero-layer" style="z-index: 6;" data-hero-parallax data-px="-38" data-py="-20" aria-hidden="true">
+        <svg class="adt-hero-clouds-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left & Bottom-Left Dark Cloud Mass -->
+          <path d="M-110,-90 L32,-90 C92,-25 148,55 162,155 C175,248 158,348 135,438 C196,472 248,542 256,625 C312,608 386,624 445,672 C502,718 544,775 592,832 C645,868 698,895 752,930 L752,1020 L-110,1020 Z" fill="#141414"/>
+          <!-- Right & Bottom-Right Dark Cloud Mass -->
+          <path d="M1550,-90 L1412,-90 C1342,-22 1286,68 1268,170 C1252,262 1265,360 1296,448 C1242,488 1205,552 1192,625 C1126,612 1052,638 1002,702 C952,672 872,672 810,722 C755,766 720,825 688,895 L688,1020 L1550,1020 Z" fill="#141414"/>
+          <!-- Seamless Bottom Ground Band -->
+          <rect x="-110" y="885" width="1660" height="145" fill="#141414"/>
+        </svg>
+      </div>
+
     </section>
 
     <!-- ==========================================
@@ -2700,40 +2863,95 @@
       });
     }
 
-    // 5b. Hero Parallax: card tilt + depth layers + ambient glow (pointer-driven, rAF with lerp, no React state, no scroll listeners)
+    // 5b. Hero Pointer Parallax + Eye Tracking + Natural Blinking
     (function initHeroParallax() {
       const hero = document.getElementById('hero');
-      const card = document.getElementById('hero-stage-card');
-      if (!hero || !card) return;
+      if (!hero) return;
+
+      const layers = Array.from(hero.querySelectorAll('[data-hero-parallax]'));
+      const eyesSvg = document.getElementById('adt-hero-eyes');
+      const pupilLeft = document.getElementById('adt-pupil-left');
+      const pupilRight = document.getElementById('adt-pupil-right');
+      const charStage = document.getElementById('adt-character-stage');
+
+      // Natural blinking loop (runs gently even without hover, respects reduced motion)
+      if (eyesSvg && !prefersReducedMotion) {
+        let blinkTimeout = null;
+        function triggerBlink(isDouble) {
+          eyesSvg.classList.add('is-blinking');
+          setTimeout(function () {
+            eyesSvg.classList.remove('is-blinking');
+            if (isDouble) {
+              setTimeout(function () {
+                eyesSvg.classList.add('is-blinking');
+                setTimeout(function () {
+                  eyesSvg.classList.remove('is-blinking');
+                }, 125);
+              }, 130);
+            }
+          }, 130);
+        }
+        function scheduleBlink() {
+          const delay = 2800 + Math.random() * 3400;
+          blinkTimeout = setTimeout(function () {
+            triggerBlink(Math.random() < 0.22);
+            scheduleBlink();
+          }, delay);
+        }
+        scheduleBlink();
+        // Quick friendly blink on click/tap on hero character
+        hero.addEventListener('click', function () {
+          triggerBlink(false);
+        });
+      }
+
+      if (!layers.length) return;
 
       const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (prefersReducedMotion || !canHover) return;
 
-      const anchor = card.parentElement;
-      const layers = Array.from(card.querySelectorAll('.parallax-layer'));
-      const orbs = Array.from(document.querySelectorAll('[data-orb-depth]'));
-
-      let targetX = 0, targetY = 0, currentX = 0, currentY = 0, frameId = null;
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+      let eyeTargetX = 0, eyeTargetY = 0, eyeCurrentX = 0, eyeCurrentY = 0;
+      let frameId = null;
 
       function clamp(v) { return Math.max(-1, Math.min(1, v)); }
 
       function render() {
-        currentX += (targetX - currentX) * 0.09;
-        currentY += (targetY - currentY) * 0.09;
-
-        card.style.transform = 'perspective(1100px) rotateX(' + (-currentY * 7).toFixed(2) + 'deg) rotateY(' + (currentX * 9).toFixed(2) + 'deg)';
+        currentX += (targetX - currentX) * 0.085;
+        currentY += (targetY - currentY) * 0.085;
+        eyeCurrentX += (eyeTargetX - eyeCurrentX) * 0.16;
+        eyeCurrentY += (eyeTargetY - eyeCurrentY) * 0.16;
 
         layers.forEach(function (layer) {
-          const depth = parseFloat(layer.getAttribute('data-depth') || '0');
-          layer.style.translate = (currentX * depth).toFixed(2) + 'px ' + (currentY * depth).toFixed(2) + 'px';
+          const px = parseFloat(layer.getAttribute('data-px') || '0');
+          const py = parseFloat(layer.getAttribute('data-py') || '0');
+          const rot = parseFloat(layer.getAttribute('data-rotate') || '0');
+          const dx = (currentX * px).toFixed(2);
+          const dy = (currentY * py).toFixed(2);
+
+          if (rot !== 0) {
+            const deg = (currentX * rot).toFixed(2);
+            layer.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0) rotate(' + deg + 'deg)';
+          } else {
+            layer.style.transform = 'translate3d(' + dx + 'px, ' + dy + 'px, 0)';
+          }
         });
 
-        orbs.forEach(function (orb) {
-          const depth = parseFloat(orb.getAttribute('data-orb-depth') || '0');
-          orb.style.translate = (currentX * depth).toFixed(2) + 'px ' + (currentY * depth).toFixed(2) + 'px';
-        });
+        // Smooth eye-tracking (pupils follow cursor naturally inside clipped sclera)
+        if (pupilLeft && pupilRight) {
+          const lx = (eyeCurrentX * 8.5).toFixed(2);
+          const ly = (eyeCurrentY * 10.5).toFixed(2);
+          const rx = (eyeCurrentX * 13.5).toFixed(2);
+          const ry = (eyeCurrentY * 12.5).toFixed(2);
+          pupilLeft.setAttribute('transform', 'translate(' + lx + ' ' + ly + ')');
+          pupilRight.setAttribute('transform', 'translate(' + rx + ' ' + ry + ')');
+        }
 
-        const settled = Math.abs(targetX - currentX) < 0.002 && Math.abs(targetY - currentY) < 0.002;
+        const settled =
+          Math.abs(targetX - currentX) < 0.0015 &&
+          Math.abs(targetY - currentY) < 0.0015 &&
+          Math.abs(eyeTargetX - eyeCurrentX) < 0.0015 &&
+          Math.abs(eyeTargetY - eyeCurrentY) < 0.0015;
         frameId = settled ? null : requestAnimationFrame(render);
       }
 
@@ -2741,18 +2959,40 @@
         if (frameId === null) frameId = requestAnimationFrame(render);
       }
 
-      hero.addEventListener('pointermove', function (e) {
-        const rect = anchor.getBoundingClientRect();
+      window.addEventListener('pointermove', function (e) {
+        const rect = hero.getBoundingClientRect();
+        if (rect.bottom < 0) return;
+
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        targetX = clamp((e.clientX - cx) / (window.innerWidth / 2));
-        targetY = clamp((e.clientY - cy) / (window.innerHeight / 2));
+        targetX = clamp((e.clientX - cx) / (rect.width / 2));
+        targetY = clamp((e.clientY - cy) / (rect.height / 2));
+
+        // Calculate eye gaze vector relative to the character's eyes on screen
+        if (charStage) {
+          const cRect = charStage.getBoundingClientRect();
+          const eyeCenterX = cRect.left + cRect.width * 0.44;
+          const eyeCenterY = cRect.top + cRect.height * 0.49;
+          const dx = e.clientX - eyeCenterX;
+          const dy = e.clientY - eyeCenterY;
+          const dist = Math.hypot(dx, dy);
+          const maxRadius = Math.max(260, Math.min(window.innerWidth, window.innerHeight) * 0.42);
+          const strength = Math.min(1, dist / maxRadius);
+          const angle = Math.atan2(dy, dx);
+          eyeTargetX = Math.cos(angle) * strength;
+          eyeTargetY = Math.sin(angle) * strength;
+        } else {
+          eyeTargetX = targetX;
+          eyeTargetY = targetY;
+        }
         schedule();
       }, { passive: true });
 
-      hero.addEventListener('pointerleave', function () {
+      document.addEventListener('pointerleave', function () {
         targetX = 0;
         targetY = 0;
+        eyeTargetX = 0;
+        eyeTargetY = 0;
         schedule();
       });
     })();
