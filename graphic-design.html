@@ -706,7 +706,7 @@
           <span>Contact</span>
         </a>
 
-        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center text-sm transition-colors" aria-label="Open navigation menu" aria-expanded="false">
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-11 h-11 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center text-sm transition-colors" aria-label="Open navigation menu" aria-expanded="false">
           <i id="mobile-menu-icon" class="ph-bold ph-list"></i>
         </button>
       </div>
@@ -730,7 +730,7 @@
     <!-- ==========================================
          SECTION 1: ELECTRIC COBALT STREETWEAR 2D POINTER-PARALLAX HERO
          ========================================== -->
-    <section id="hero" class="gd-hero" aria-label="ADT — A Graphic Designer">
+    <section id="hero" class="gd-hero" aria-label="ADT: A Graphic Designer">
 
       <!-- Layer 1 (Deepest): Giant ADT Display Typography + Subtitle -->
       <div class="gd-hero-wordmark-wrap" data-gd-parallax data-px="18" data-py="12">
@@ -922,52 +922,52 @@
         <canvas id="campaign-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
         <!-- Hover Tooltip inside 3D Room -->
-        <div id="gd-3d-hover-tip" class="hidden absolute pointer-events-none z-20 px-3 py-1.5 bg-[#11131C]/90 text-white text-[11px] font-medium backdrop-blur-md border border-white/15 shadow-lg whitespace-nowrap">
+        <div id="gd-3d-hover-tip" class="hidden absolute pointer-events-none z-20 px-3 py-1.5 bg-[#11131C]/95 text-white text-[11px] font-medium border border-white/15 shadow-lg whitespace-nowrap">
           <span id="gd-3d-hover-title"></span>
           <span class="text-[#93C5FD] ml-1.5">&bull; Click to focus</span>
         </div>
 
         <!-- Top HUD Bar -->
         <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none z-10">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#11131C]/82 backdrop-blur-md border border-white/15 text-white text-xs shadow-lg">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#11131C]/95 border border-white/15 text-white text-xs shadow-lg">
             <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
             <span class="font-semibold tracking-wide uppercase text-[11px]">3D Museum Room</span>
-            <span class="hidden md:inline text-white/60">&bull; Drag to walk &middot; Click artwork to focus</span>
+            <span class="hidden md:inline text-white/75">&bull; Drag to walk &middot; Click artwork to focus</span>
           </div>
 
           <div class="flex items-center gap-2 pointer-events-auto">
-            <button type="button" id="gd-room-theme-btn" onclick="toggle3DRoomTheme()" class="btn-press px-3 py-2 bg-[#11131C]/82 hover:bg-cobalt text-white border border-white/15 backdrop-blur-md text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg" aria-label="Toggle gallery lighting">
-              <i id="gd-room-theme-icon" class="ph-bold ph-moon"></i>
+            <button type="button" id="gd-room-theme-btn" onclick="toggle3DRoomTheme()" class="btn-press min-h-[44px] px-3.5 py-2 bg-[#11131C]/95 hover:bg-cobalt text-white border border-white/15 text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg" aria-label="Toggle gallery lighting">
+              <i id="gd-room-theme-icon" class="ph-bold ph-moon" aria-hidden="true"></i>
               <span id="gd-room-theme-label" class="hidden sm:inline">Cobalt Night</span>
             </button>
 
-            <button type="button" id="gd-room-fs-btn" onclick="toggle3DFullscreen()" class="btn-press w-9 h-9 bg-[#11131C]/82 hover:bg-cobalt text-white border border-white/15 backdrop-blur-md flex items-center justify-center shadow-lg" aria-label="Toggle fullscreen 3D room">
-              <i id="gd-room-fs-icon" class="ph-bold ph-corners-out"></i>
+            <button type="button" id="gd-room-fs-btn" onclick="toggle3DFullscreen()" class="btn-press w-11 h-11 bg-[#11131C]/95 hover:bg-cobalt text-white border border-white/15 flex items-center justify-center shadow-lg" aria-label="Toggle fullscreen 3D room">
+              <i id="gd-room-fs-icon" class="ph-bold ph-corners-out" aria-hidden="true"></i>
             </button>
 
-            <button type="button" onclick="setCampaignView('grid')" class="btn-press px-3.5 py-2 bg-white/95 hover:bg-cobalt hover:text-white text-ink text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
-              <i class="ph-bold ph-squares-four"></i>
+            <button type="button" onclick="setCampaignView('grid')" class="btn-press min-h-[44px] px-3.5 py-2 bg-white/95 hover:bg-cobalt hover:text-white text-ink text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
+              <i class="ph-bold ph-squares-four" aria-hidden="true"></i>
               <span>List View</span>
             </button>
           </div>
         </div>
 
         <!-- Artwork Focus Detail Card (slides in when focused on an artwork) -->
-        <aside id="gd-3d-detail-card" class="is-hidden-card absolute top-20 right-4 w-[min(320px,calc(100%-2rem))] bg-[#11131C]/90 backdrop-blur-xl border border-white/15 text-white p-5 z-20 shadow-2xl">
+        <aside id="gd-3d-detail-card" class="is-hidden-card absolute top-20 right-4 w-[min(320px,calc(100%-2rem))] bg-[#11131C]/95 border border-white/15 text-white p-5 z-20 shadow-2xl">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span id="gd-detail-meta" class="text-[11px] font-mono text-[#93C5FD]">KV &bull; 2025</span>
-            <button type="button" onclick="exit3DFocus()" class="w-7 h-7 bg-white/10 hover:bg-cobalt text-white flex items-center justify-center text-xs transition-colors" aria-label="Step back from artwork">
-              <i class="ph-bold ph-x"></i>
+            <button type="button" onclick="exit3DFocus()" class="w-11 h-11 bg-white/10 hover:bg-cobalt text-white flex items-center justify-center text-xs transition-colors" aria-label="Step back from artwork">
+              <i class="ph-bold ph-x" aria-hidden="true"></i>
             </button>
           </div>
           <h3 id="gd-detail-title" class="type-subhead text-xl text-white leading-tight mb-2"></h3>
-          <p id="gd-detail-desc" class="text-xs text-white/75 leading-relaxed mb-4 line-clamp-4"></p>
+          <p id="gd-detail-desc" class="text-xs text-white/80 leading-relaxed mb-4 line-clamp-4"></p>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="openFocused3DLightbox()" class="btn-press flex-1 px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+            <button type="button" onclick="openFocused3DLightbox()" class="btn-press flex-1 min-h-[44px] px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">
               <span>Full Preview</span>
-              <i class="ph-bold ph-arrows-out-simple"></i>
+              <i class="ph-bold ph-arrows-out-simple" aria-hidden="true"></i>
             </button>
-            <button type="button" onclick="exit3DFocus()" class="btn-press px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">
+            <button type="button" onclick="exit3DFocus()" class="btn-press min-h-[44px] px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">
               Step Back
             </button>
           </div>
@@ -975,13 +975,13 @@
 
         <!-- Bottom-Left Circular Minimap HUD + Active Artwork Pill -->
         <div class="absolute bottom-4 left-4 flex items-center gap-3 pointer-events-none z-10 max-w-[calc(100%-11rem)]">
-          <div class="pointer-events-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#11131C]/85 backdrop-blur-md border border-white/15 flex items-center justify-center shrink-0 shadow-xl">
+          <div class="pointer-events-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#11131C]/95 border border-white/15 flex items-center justify-center shrink-0 shadow-xl">
             <svg id="gd-minimap-svg" viewBox="0 0 100 100" class="w-full h-full" aria-label="Exhibition room minimap"></svg>
           </div>
-          <div class="px-3.5 py-2.5 bg-[#11131C]/85 backdrop-blur-md border border-white/15 text-white min-w-0 shadow-xl">
+          <div class="px-3.5 py-2.5 bg-[#11131C]/95 border border-white/15 text-white min-w-0 shadow-xl">
             <div class="flex items-center gap-2 text-[11px] font-mono text-[#93C5FD]">
               <span id="gd-3d-counter">ENTRANCE</span>
-              <span class="text-white/30">&bull;</span>
+              <span class="text-white/50">&bull;</span>
               <span id="gd-3d-cat" class="truncate">23 WORKS &middot; ONE ROUND</span>
             </div>
             <div id="gd-3d-title" class="text-xs sm:text-sm font-semibold text-white truncate mt-0.5">
@@ -992,15 +992,15 @@
 
         <!-- Bottom-Right Navigation & Inspect Controls -->
         <div class="absolute bottom-4 right-4 flex items-center gap-2 z-10">
-          <button type="button" id="gd-3d-inspect" onclick="inspectActive3DWork()" class="hidden btn-press px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
+          <button type="button" id="gd-3d-inspect" onclick="inspectActive3DWork()" class="hidden btn-press min-h-[44px] px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
             <span id="gd-3d-inspect-label">Focus Work</span>
-            <i class="ph-bold ph-magnifying-glass-plus"></i>
+            <i class="ph-bold ph-magnifying-glass-plus" aria-hidden="true"></i>
           </button>
-          <button type="button" onclick="stepExhibition(-1)" class="btn-press w-10 h-10 bg-[#11131C]/85 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Previous artwork">
-            <i class="ph-bold ph-arrow-left"></i>
+          <button type="button" onclick="stepExhibition(-1)" class="btn-press w-11 h-11 bg-[#11131C]/95 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Previous artwork">
+            <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
           </button>
-          <button type="button" onclick="stepExhibition(1)" class="btn-press w-10 h-10 bg-[#11131C]/85 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Next artwork">
-            <i class="ph-bold ph-arrow-right"></i>
+          <button type="button" onclick="stepExhibition(1)" class="btn-press w-11 h-11 bg-[#11131C]/95 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Next artwork">
+            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -1011,7 +1011,7 @@
         <!-- Campaign 1: Sony Days (7 Cols) -->
         <article data-campaign-cat="kv" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', 'https://framerusercontent.com/images/PtbeygkBTYwu88UfhBhecJjr7kE.jpg', 'Sony Days: Seasonal Campaign 2025')">
-            <img src="https://framerusercontent.com/images/PtbeygkBTYwu88UfhBhecJjr7kE.jpg" alt="Sony Days Seasonal Campaign" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="https://framerusercontent.com/images/PtbeygkBTYwu88UfhBhecJjr7kE.jpg" alt="Sony Days Seasonal Campaign" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">Sony Days</h3>
@@ -1025,7 +1025,7 @@
         <!-- Campaign 2: REON POCKET 5 (5 Cols, Offset Downward Parallax) -->
         <article data-campaign-cat="kv" class="md:col-span-5 md:mt-20 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', 'https://framerusercontent.com/images/E6VkDzhOEmin0Dyt5Pp5XY3RZw0.jpg', 'REON POCKET 5: Product Launch 2025')">
-            <img src="https://framerusercontent.com/images/E6VkDzhOEmin0Dyt5Pp5XY3RZw0.jpg" alt="REON POCKET 5 Campaign" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="https://framerusercontent.com/images/E6VkDzhOEmin0Dyt5Pp5XY3RZw0.jpg" alt="REON POCKET 5 Campaign" width="1080" height="1350" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">REON POCKET 5</h3>
@@ -1039,7 +1039,7 @@
         <!-- Campaign 3: March Holiday Deals (5 Cols) -->
         <article data-campaign-cat="posm" class="md:col-span-5 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', 'https://framerusercontent.com/images/atr4z4VyZZp8IFgTQNaXgwJUFU.jpg', 'March Holiday Deals: POSM Shelf Talker 2024')">
-            <img src="https://framerusercontent.com/images/atr4z4VyZZp8IFgTQNaXgwJUFU.jpg" alt="March Holiday Deals Shelf Talker" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="https://framerusercontent.com/images/atr4z4VyZZp8IFgTQNaXgwJUFU.jpg" alt="March Holiday Deals Shelf Talker" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">March Holideals: Audio</h3>
@@ -1053,7 +1053,7 @@
         <!-- Campaign 4: Xperia (7 Cols, Offset Parallax) -->
         <article data-campaign-cat="magazine" class="md:col-span-7 md:mt-14 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', 'https://framerusercontent.com/images/ZrEEarXzRjnLFCvwVNbXGEjAGnQ.jpg', 'Sony Xperia: Magazine Print Ad 2023')">
-            <img src="https://framerusercontent.com/images/ZrEEarXzRjnLFCvwVNbXGEjAGnQ.jpg" alt="Sony Xperia Magazine Print Ad" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="https://framerusercontent.com/images/ZrEEarXzRjnLFCvwVNbXGEjAGnQ.jpg" alt="Sony Xperia Magazine Print Ad" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">Xperia</h3>
@@ -1067,7 +1067,7 @@
         <!-- Campaign 5: Sony Days MYP 2024 Purr-fect Deals (7 Cols) -->
         <article data-campaign-cat="posm" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-myp-2024-purrfect-standee.jpg', 'Sony Days MYP 2024: Purr-fect Deals (PE A4 Standee)')">
-            <img src="./assets/sony-myp-2024-purrfect-standee.jpg" alt="Sony Days MYP 2024 Purr-fect Deals PE A4 Standee" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-myp-2024-purrfect-standee.jpg" alt="Sony Days MYP 2024 Purr-fect Deals PE A4 Standee" width="1080" height="1520" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">Sony Days MYP: Purr-fect Deals</h3>
@@ -1081,7 +1081,7 @@
         <!-- Campaign 6: Sony 9.9 2024 Perfect Timing (5 Cols, Offset Parallax) -->
         <article data-campaign-cat="kv" class="md:col-span-5 md:mt-20 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-99-2024-perfect-timing.jpg', 'Sony 9.9 Campaign 2024: Perfect Timing')">
-            <img src="./assets/sony-99-2024-perfect-timing.jpg" alt="Sony 9.9 Perfect Timing 2024 Key Visual" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-99-2024-perfect-timing.jpg" alt="Sony 9.9 Perfect Timing 2024 Key Visual" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">9.9 Perfect Timing</h3>
@@ -1095,7 +1095,7 @@
         <!-- Campaign 7: Sony Days MYP 2023 Kyoto by the Sea (Full-Width Spread) -->
         <article data-campaign-cat="kv" class="md:col-span-12 mt-4 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-myp-2023-kyoto-secrets.jpg', 'Sony Days MYP 2023: Kyoto by the Sea - Discover the Secrets')">
-            <img src="./assets/sony-myp-2023-kyoto-secrets.jpg" alt="Sony Days MYP 2023 Kyoto by the Sea Spread" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-myp-2023-kyoto-secrets.jpg" alt="Sony Days MYP 2023 Kyoto by the Sea Spread" width="1600" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline pt-1">
             <div class="lg:col-span-5 flex items-baseline justify-between gap-4">
@@ -1111,7 +1111,7 @@
         <!-- Campaign 8: Sony 9.9 2024 Shopping Deals (7 Cols) -->
         <article data-campaign-cat="kv" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-99-2024-shopping-deals.jpg', 'Sony 9.9 Campaign 2024: Shopping Deals')">
-            <img src="./assets/sony-99-2024-shopping-deals.jpg" alt="Sony 9.9 Shopping Deals 2024 Key Visual" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-99-2024-shopping-deals.jpg" alt="Sony 9.9 Shopping Deals 2024 Key Visual" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">9.9 Shopping Deals</h3>
@@ -1130,7 +1130,7 @@
               <button type="button" onclick="openLightbox('image', './assets/sony-myp-2024-purrfect-banner.jpg', 'Sony Days MYP 2024: Purr-fect Deals (Long Retail Banner)')" class="text-cobalt hover:underline font-sans font-semibold">Zoom</button>
             </div>
             <div class="max-h-[680px] overflow-y-auto cursor-pointer group" onclick="openLightbox('image', './assets/sony-myp-2024-purrfect-banner.jpg', 'Sony Days MYP 2024: Purr-fect Deals (Long Retail Banner)')">
-              <img src="./assets/sony-myp-2024-purrfect-banner.jpg" alt="Sony Days MYP 2024 Long Retail Banner" loading="lazy" class="w-full h-auto block object-contain" />
+              <img src="./assets/sony-myp-2024-purrfect-banner.jpg" alt="Sony Days MYP 2024 Long Retail Banner" width="800" height="2400" loading="lazy" class="w-full h-auto block object-contain" />
             </div>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
@@ -1145,7 +1145,7 @@
         <!-- Campaign 10: Sony New Homeowners Deals (7 Cols) -->
         <article data-campaign-cat="posm" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-new-homeowners-deals.jpg', 'Sony Exclusive Home Entertainment Deals for New Homeowners')">
-            <img src="./assets/sony-new-homeowners-deals.jpg" alt="Sony New Homeowners Home Entertainment Deals Poster" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-new-homeowners-deals.jpg" alt="Sony New Homeowners Home Entertainment Deals Poster" width="1080" height="1520" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">New Homeowners: Home Entertainment</h3>
@@ -1164,7 +1164,7 @@
               <button type="button" onclick="openLightbox('image', './assets/sony-99-2024-bravia-incredible-deals.jpg', 'Sony 9.9 Incredible Deals: BRAVIA 7, BRAVIA 3 &amp; Theatre')" class="text-cobalt hover:underline font-sans font-semibold">Zoom</button>
             </div>
             <div class="max-h-[680px] overflow-y-auto cursor-pointer group" onclick="openLightbox('image', './assets/sony-99-2024-bravia-incredible-deals.jpg', 'Sony 9.9 Incredible Deals: BRAVIA 7, BRAVIA 3 &amp; Theatre')">
-              <img src="./assets/sony-99-2024-bravia-incredible-deals.jpg" alt="Sony 9.9 Incredible Deals BRAVIA &amp; Theatre Vertical Banner" loading="lazy" class="w-full h-auto block object-contain" />
+              <img src="./assets/sony-99-2024-bravia-incredible-deals.jpg" alt="Sony 9.9 Incredible Deals BRAVIA &amp; Theatre Vertical Banner" width="800" height="2400" loading="lazy" class="w-full h-auto block object-contain" />
             </div>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
@@ -1179,7 +1179,7 @@
         <!-- Campaign 12: Sony National Day 2026 BRAVIA 9 II POSM Wobbler (7 Cols) -->
         <article data-campaign-cat="posm" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-ndp-2026-bravia9-square.jpg', 'Sony National Day Promotions 2026: BRAVIA 9 II POSM Wobbler')">
-            <img src="./assets/sony-ndp-2026-bravia9-square.jpg" alt="Sony National Day Promotions 2026 BRAVIA 9 II POSM Wobbler" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-ndp-2026-bravia9-square.jpg" alt="Sony National Day Promotions 2026 BRAVIA 9 II POSM Wobbler" width="1080" height="1080" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">National Day 2026: BRAVIA 9 II</h3>
@@ -1198,7 +1198,7 @@
               <button type="button" onclick="openLightbox('image', './assets/sony-ndp-2026-full-banner.jpg', 'Sony National Day Promotions 2026: Star Buys &amp; Home Audio Catalogue')" class="text-cobalt hover:underline font-sans font-semibold">Zoom</button>
             </div>
             <div class="max-h-[680px] overflow-y-auto cursor-pointer group" onclick="openLightbox('image', './assets/sony-ndp-2026-full-banner.jpg', 'Sony National Day Promotions 2026: Star Buys &amp; Home Audio Catalogue')">
-              <img src="./assets/sony-ndp-2026-full-banner.jpg" alt="Sony National Day Promotions 2026 Full Vertical Catalogue" loading="lazy" class="w-full h-auto block object-contain" />
+              <img src="./assets/sony-ndp-2026-full-banner.jpg" alt="Sony National Day Promotions 2026 Full Vertical Catalogue" width="800" height="2400" loading="lazy" class="w-full h-auto block object-contain" />
             </div>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
@@ -1213,7 +1213,7 @@
         <!-- Campaign 14: Sony Days MYP 2024 Purr-fect Deals Shelf Talker (12 Cols Wide) -->
         <article data-campaign-cat="posm" class="md:col-span-12 mt-4 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-myp-2024-purrfect-kv.jpg', 'Sony Days MYP 2024: Purr-fect Deals POSM Shelf Talker')">
-            <img src="./assets/sony-myp-2024-purrfect-kv.jpg" alt="Sony Days MYP 2024 Purr-fect Deals Shelf Talker" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-myp-2024-purrfect-kv.jpg" alt="Sony Days MYP 2024 Purr-fect Deals Shelf Talker" width="1600" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline pt-1">
             <div class="lg:col-span-5 flex items-baseline justify-between gap-4">
@@ -1229,7 +1229,7 @@
         <!-- Campaign 15: Sony Days YEP 2023 Beat the GST Hike Microsite Banner Animation (7 Cols) -->
         <article data-campaign-cat="digital" class="md:col-span-7 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-yep-2023-gst-banner.gif', 'Sony Days YEP 2023: Beat the GST Hike (Microsite Banner Animation)')">
-            <img src="./assets/sony-yep-2023-gst-banner.gif" alt="Sony Days YEP 2023 Beat the GST Hike Microsite Banner Animation" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-yep-2023-gst-banner.gif" alt="Sony Days YEP 2023 Beat the GST Hike Microsite Banner Animation" width="1200" height="675" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">YEP 2023: Beat the GST Hike</h3>
@@ -1243,7 +1243,7 @@
         <!-- Campaign 16: Sony HT-AX7 Magazine Print Ad (5 Cols, Offset) -->
         <article data-campaign-cat="magazine" class="md:col-span-5 md:mt-16 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-ht-ax7-kv.jpg', 'Sony HT-AX7: Cinematic Sound. Anywhere. (Magazine)')">
-            <img src="./assets/sony-ht-ax7-kv.jpg" alt="Sony HT-AX7 Portable Theatre System Magazine Ad" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-ht-ax7-kv.jpg" alt="Sony HT-AX7 Portable Theatre System Magazine Ad" width="1080" height="1440" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">HT-AX7: Cinematic Sound</h3>
@@ -1257,7 +1257,7 @@
         <!-- Campaign 17: Sony March Holideals 2024 Audio POSM (5 Cols) -->
         <article data-campaign-cat="posm" class="md:col-span-5 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-march-holideals-2024-posm.jpg', 'Sony March Holideals 2024: Audio Retail Flyer')">
-            <img src="./assets/sony-march-holideals-2024-posm.jpg" alt="Sony March Holideals 2024 Audio Retail Flyer" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-march-holideals-2024-posm.jpg" alt="Sony March Holideals 2024 Audio Retail Flyer" width="1080" height="1520" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">March Holideals 2024</h3>
@@ -1271,7 +1271,7 @@
         <!-- Campaign 18: Sony Days MYP 2024 Garfield KV Option (7 Cols, Offset) -->
         <article data-campaign-cat="kv" class="md:col-span-7 md:mt-14 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-myp-2024-garfield-brochure-posm.jpg', 'Sony Days MYP 2024: Great Deals Bring Good Days (KV Option)')">
-            <img src="./assets/sony-myp-2024-garfield-brochure-posm.jpg" alt="Sony Days MYP 2024 Great Deals Bring Good Days KV Option" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-myp-2024-garfield-brochure-posm.jpg" alt="Sony Days MYP 2024 Great Deals Bring Good Days KV Option" width="1200" height="900" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">Great Deals Bring Good Days</h3>
@@ -1285,7 +1285,7 @@
         <!-- Campaign 19: JBL Quantum TWS Air KV Option (5 Cols) -->
         <article data-campaign-cat="kv" class="md:col-span-5 space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/jbl-quantum-tws-air-digital.jpg', 'JBL Quantum TWS Air: Dare to Dive In (KV Option)')">
-            <img src="./assets/jbl-quantum-tws-air-digital.jpg" alt="JBL Quantum TWS Air KV Option" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/jbl-quantum-tws-air-digital.jpg" alt="JBL Quantum TWS Air KV Option" width="1080" height="1080" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">JBL Quantum TWS Air</h3>
@@ -1299,7 +1299,7 @@
         <!-- Campaign 20: Sony BRAVIA 85" x Spider-Man Social Square (7 Cols, Offset) -->
         <article data-campaign-cat="digital" class="md:col-span-7 md:mt-14 parallax-up space-y-4">
           <div class="cursor-pointer overflow-hidden rule-box bg-sheet p-3 sm:p-4 group" onclick="openLightbox('image', './assets/sony-bravia-spiderman-digital.jpg', 'Sony BRAVIA 85&quot; x Spider-Man: No Way Home')">
-            <img src="./assets/sony-bravia-spiderman-digital.jpg" alt="Sony BRAVIA 85 Spider-Man No Way Home Social Square" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
+            <img src="./assets/sony-bravia-spiderman-digital.jpg" alt="Sony BRAVIA 85 Spider-Man No Way Home Social Square" width="1080" height="1080" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.01]" />
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-1">
             <h3 class="type-subhead text-2xl sm:text-3xl">BRAVIA 85&quot; &times; Spider-Man</h3>
@@ -1344,16 +1344,16 @@
             <div class="flex items-center justify-between text-[11px] font-mono text-inkMuted pb-2 mb-2 border-b border-black/10">
               <span id="ig-carousel-counter">Slide 1 / 5 &bull; Swipe through product series</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="stepIgCarousel(-1)" class="w-7 h-7 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center transition-colors" aria-label="Previous slide">
-                  <i class="ph-bold ph-caret-left text-xs"></i>
+                <button type="button" onclick="stepIgCarousel(-1)" class="w-11 h-11 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center transition-colors" aria-label="Previous slide">
+                  <i class="ph-bold ph-caret-left text-xs" aria-hidden="true"></i>
                 </button>
-                <button type="button" onclick="stepIgCarousel(1)" class="w-7 h-7 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center transition-colors" aria-label="Next slide">
-                  <i class="ph-bold ph-caret-right text-xs"></i>
+                <button type="button" onclick="stepIgCarousel(1)" class="w-11 h-11 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center transition-colors" aria-label="Next slide">
+                  <i class="ph-bold ph-caret-right text-xs" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
             <div class="cursor-pointer overflow-hidden group" onclick="openIgCarouselLightbox()">
-              <img id="ig-carousel-img" src="./assets/sony-myp-2023-carousel-02.jpg" alt="Sony Days MYP 2023 Instagram Carousel Slide" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-300 group-hover:scale-[1.01]" />
+              <img id="ig-carousel-img" src="./assets/sony-myp-2023-carousel-02.jpg" alt="Sony Days MYP 2023 Instagram Carousel Slide" width="1080" height="1080" loading="lazy" class="w-full h-auto block object-contain transition-transform duration-300 group-hover:scale-[1.01]" />
             </div>
             <div class="flex items-center justify-center gap-2 pt-3">
               <button type="button" onclick="setIgCarousel(0)" class="ig-dot w-2.5 h-2.5 rounded-full bg-cobalt transition-all" aria-label="Slide 1"></button>
@@ -1391,11 +1391,11 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="scrollReel('sneak-reel', -380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll left">
-            <i class="ph-bold ph-arrow-left"></i>
+          <button type="button" onclick="scrollReel('sneak-reel', -380)" class="btn-press w-11 h-11 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll left">
+            <i class="ph-bold ph-arrow-left" aria-hidden="true"></i>
           </button>
-          <button type="button" onclick="scrollReel('sneak-reel', 380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll right">
-            <i class="ph-bold ph-arrow-right"></i>
+          <button type="button" onclick="scrollReel('sneak-reel', 380)" class="btn-press w-11 h-11 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll right">
+            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -1413,7 +1413,7 @@
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif', 'Promo Sticker Loop Animation')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif" alt="Promo Loop Animation" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif" alt="Promo Loop Animation" width="800" height="800" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Campaign Sticker Loop</figcaption>
           </figure>
@@ -1427,7 +1427,7 @@
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg', 'Editorial Campaign Layout')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg" alt="Editorial Campaign Visual" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg" alt="Editorial Campaign Visual" width="900" height="1200" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Editorial &amp; Offer Poster</figcaption>
           </figure>
@@ -1441,28 +1441,28 @@
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg', 'Audio &amp; Camera Lineup Composition')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg" alt="Audio and Camera Product Lineup" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg" alt="Audio and Camera Product Lineup" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Product Lineup Layout</figcaption>
           </figure>
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg', 'Seasonal Campaign Poster')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg" alt="Seasonal Campaign Poster" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg" alt="Seasonal Campaign Poster" width="900" height="1200" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Seasonal Campaign Poster</figcaption>
           </figure>
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg', 'Retail Display Collateral')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg" alt="Retail Display Visual" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg" alt="Retail Display Visual" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Retail Display Collateral</figcaption>
           </figure>
 
           <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png', 'Visual Identity Exploration')">
             <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png" alt="Visual Identity System" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+              <img src="https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png" alt="Visual Identity System" width="1200" height="900" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
             </div>
             <figcaption class="text-xs text-inkMuted">Identity Exploration</figcaption>
           </figure>
@@ -1652,7 +1652,7 @@
           <div class="parallax-up">
             <figure class="bg-sheet rule-box p-2.5 cursor-pointer group" onclick="openLightbox('image', './assets/process-01-discover.svg', 'Tahap 1: Pemetaan Brief &amp; Arah Visual')">
               <div class="overflow-hidden aspect-[4/5] bg-paper">
-                <img src="./assets/process-01-discover.svg" alt="Tahap 1 Pemetaan Brief dan Sketsa" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                <img src="./assets/process-01-discover.svg" alt="Tahap 1 Pemetaan Brief dan Sketsa" width="600" height="750" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               </div>
               <figcaption class="pt-2.5 pb-0.5 text-xs font-semibold text-ink">1. Brief & Direction</figcaption>
             </figure>
@@ -1661,7 +1661,7 @@
           <div class="sm:mt-10 parallax-down">
             <figure class="bg-sheet rule-box p-2.5 cursor-pointer group" onclick="openLightbox('image', './assets/process-02-explore.svg', 'Tahap 2: Eksplorasi Sistem Visual')">
               <div class="overflow-hidden aspect-[4/5] bg-paper">
-                <img src="./assets/process-02-explore.svg" alt="Tahap 2 Eksplorasi Sistem Visual" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                <img src="./assets/process-02-explore.svg" alt="Tahap 2 Eksplorasi Sistem Visual" width="600" height="750" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               </div>
               <figcaption class="pt-2.5 pb-0.5 text-xs font-semibold text-ink">2. Visual System</figcaption>
             </figure>
@@ -1670,7 +1670,7 @@
           <div class="sm:mt-4 parallax-up">
             <figure class="bg-sheet rule-box p-2.5 cursor-pointer group" onclick="openLightbox('image', './assets/process-03-deliver.svg', 'Tahap 3: Eksekusi Akhir &amp; Produksi')">
               <div class="overflow-hidden aspect-[4/5] bg-paper">
-                <img src="./assets/process-03-deliver.svg" alt="Tahap 3 Eksekusi dan Produksi" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                <img src="./assets/process-03-deliver.svg" alt="Tahap 3 Eksekusi dan Produksi" width="600" height="750" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               </div>
               <figcaption class="pt-2.5 pb-0.5 text-xs font-semibold text-ink">3. Final Design & Delivery</figcaption>
             </figure>
@@ -1836,8 +1836,8 @@
     <div class="lightbox-pop relative w-full max-w-4xl bg-sheet rule-box overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between px-6 py-4 rule-bottom bg-white">
         <span id="lightbox-caption" class="type-ui text-sm sm:text-base text-ink">Preview</span>
-        <button id="lightbox-close-btn" type="button" onclick="forceCloseLightbox()" class="w-9 h-9 bg-paper hover:bg-ink hover:text-white flex items-center justify-center transition-colors" aria-label="Close preview">
-          <i class="ph-bold ph-x"></i>
+        <button id="lightbox-close-btn" type="button" onclick="forceCloseLightbox()" class="w-11 h-11 bg-paper hover:bg-ink hover:text-white flex items-center justify-center transition-colors" aria-label="Close preview">
+          <i class="ph-bold ph-x" aria-hidden="true"></i>
         </button>
       </div>
       <div id="lightbox-stage" class="bg-[#0B0C10] flex items-center justify-center max-h-[76dvh] overflow-hidden p-2 sm:p-4"></div>
@@ -3018,217 +3018,6 @@
       updateReveal();
     })();
 
-    // 6. Three.js 3D Studio Stage (Cobalt, Signal Red & Pure Ink Print Rig)
-    let setMoodFn = null;
-    function setCreativeMood(idx) {
-      if (setMoodFn) setMoodFn(idx);
-    }
-
-    (function initCreative3D() {
-      const run = () => {
-      const canvas = document.getElementById('creative-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined') return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.z = 5.6;
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      function resize() {
-        const parent = canvas.parentElement;
-        if (!parent) return;
-        const w = parent.clientWidth || 500;
-        const h = parent.clientHeight || 400;
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      const studioGroup = new THREE.Group();
-      scene.add(studioGroup);
-
-      const prismMat = new THREE.MeshPhysicalMaterial({
-        color: 0x1D35D1,
-        roughness: 0.16,
-        metalness: 0.18,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        flatShading: true
-      });
-
-      const chromeMat = new THREE.MeshStandardMaterial({
-        color: 0xE2E8F0,
-        roughness: 0.14,
-        metalness: 0.9
-      });
-
-      const darkAccentMat = new THREE.MeshStandardMaterial({
-        color: 0x161316,
-        roughness: 0.28,
-        metalness: 0.6
-      });
-
-      const signalMat = new THREE.MeshStandardMaterial({
-        color: 0x3B82F6,
-        roughness: 0.3,
-        metalness: 0.2
-      });
-
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0x000000,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.15
-      });
-
-      const gemMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.88, 0), prismMat);
-      const gemWire = new THREE.Mesh(new THREE.OctahedronGeometry(1.08, 1), wireMat);
-      studioGroup.add(gemMesh, gemWire);
-
-      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.075, 24, 96), chromeMat);
-      ring1.rotation.x = Math.PI / 3;
-      ring1.rotation.y = Math.PI / 5;
-      studioGroup.add(ring1);
-
-      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.88, 0.04, 20, 96), prismMat);
-      ring2.rotation.x = -Math.PI / 2.6;
-      ring2.rotation.z = Math.PI / 4;
-      studioGroup.add(ring2);
-
-      const bezierPath = new THREE.CubicBezierCurve3(
-        new THREE.Vector3(-2.05, -0.75, 0.2),
-        new THREE.Vector3(-1.1, 1.45, 0.85),
-        new THREE.Vector3(1.1, -1.35, -0.65),
-        new THREE.Vector3(2.05, 0.72, 0.3)
-      );
-      const ribbonTube = new THREE.Mesh(new THREE.TubeGeometry(bezierPath, 64, 0.042, 12, false), signalMat);
-      studioGroup.add(ribbonTube);
-
-      const anchorA = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), darkAccentMat);
-      anchorA.position.set(-2.05, -0.75, 0.2);
-      const anchorB = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), darkAccentMat);
-      anchorB.position.set(2.05, 0.72, 0.3);
-      studioGroup.add(anchorA, anchorB);
-
-      const artboardGroup = new THREE.Group();
-      const board1 = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.9, 0.035), darkAccentMat);
-      board1.position.set(-1.72, 0.56, 0.42);
-      board1.rotation.y = 0.45;
-      board1.rotation.z = 0.14;
-
-      const board2 = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.54, 0.035), prismMat);
-      board2.position.set(1.72, -0.46, 0.36);
-      board2.rotation.y = -0.45;
-      board2.rotation.z = -0.12;
-
-      const swatchCard = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.03), signalMat);
-      swatchCard.position.set(-1.35, 1.05, -0.2);
-      swatchCard.rotation.y = 0.25;
-      swatchCard.rotation.z = -0.2;
-
-      const vectorNib = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 4), chromeMat);
-      vectorNib.position.set(1.32, 0.96, 0.65);
-      vectorNib.rotation.z = -Math.PI / 4;
-
-      const sphereSwatch = new THREE.Mesh(new THREE.SphereGeometry(0.21, 24, 24), prismMat);
-      sphereSwatch.position.set(-1.32, -0.86, 0.62);
-
-      artboardGroup.add(board1, board2, swatchCard, vectorNib, sphereSwatch);
-      studioGroup.add(artboardGroup);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
-      keyLight.position.set(4, 6, 5);
-      scene.add(keyLight);
-
-      const cobaltLight = new THREE.PointLight(0x1D35D1, 2.2, 12);
-      cobaltLight.position.set(-3, -2, 4);
-      scene.add(cobaltLight);
-
-      const rimLight = new THREE.PointLight(0x3B82F6, 1.4, 12);
-      rimLight.position.set(3, -3, -2);
-      scene.add(rimLight);
-
-      const moods = [
-        { primary: 0x1D35D1, accent: 0x3B82F6 },
-        { primary: 0x3B82F6, accent: 0x1D35D1 },
-        { primary: 0x161316, accent: 0x1D35D1 }
-      ];
-      setMoodFn = function (idx) {
-        const cfg = moods[idx] || moods[0];
-        prismMat.color.setHex(cfg.primary);
-        cobaltLight.color.setHex(cfg.primary);
-        signalMat.color.setHex(cfg.accent);
-      };
-
-      let targetX = 0.15, targetY = -0.25, dragging = false, px = 0, py = 0, t = 0;
-
-      canvas.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        px = e.clientX;
-        py = e.clientY;
-      });
-      window.addEventListener('pointerup', () => { dragging = false; });
-
-      canvas.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        if (dragging) {
-          targetY += (e.clientX - px) * 0.012;
-          targetX += (e.clientY - py) * 0.012;
-          px = e.clientX;
-          py = e.clientY;
-        } else {
-          targetY += nx * 0.028;
-          targetX += ny * 0.028;
-        }
-      });
-
-      function renderLoop() {
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(renderLoop);
-          t += 0.02;
-          if (!dragging) {
-            targetY += 0.004;
-          }
-          studioGroup.rotation.y += (targetY - studioGroup.rotation.y) * 0.08;
-          studioGroup.rotation.x += (targetX - studioGroup.rotation.x) * 0.08;
-
-          gemMesh.rotation.y = t * 0.8;
-          gemMesh.rotation.x = Math.sin(t * 0.6) * 0.35;
-          gemWire.rotation.y = -t * 0.45;
-          ring1.rotation.z = t * 0.4;
-          ring2.rotation.z = -t * 0.5;
-
-          board1.position.y = 0.56 + Math.sin(t * 1.4) * 0.12;
-          board2.position.y = -0.46 + Math.cos(t * 1.4) * 0.12;
-          swatchCard.position.y = 1.05 + Math.sin(t * 1.6 + 1.0) * 0.1;
-          vectorNib.rotation.y = t * 1.5;
-          sphereSwatch.position.y = -0.86 + Math.sin(t * 1.8) * 0.1;
-        }
-        renderer.render(scene, camera);
-      }
-
-      renderLoop();
-      };
-      if (document.readyState === 'loading') {
-        window.addEventListener('DOMContentLoaded', run);
-      } else {
-        run();
-      }
-    })();
-
     // 7. 3D Circular Architectural Museum Rotunda (Three.js — Daylight & Cobalt Night)
     let stepExhibitionFn = null;
     let inspectActive3DWorkFn = null;
@@ -4212,10 +4001,17 @@
             if (nearest !== activeNodeIdx) updateHUD(nearest);
           }
 
-          currentAngle += (targetAngle - currentAngle) * 0.085;
-          focusBlend += ((isFocused ? 1 : 0) - focusBlend) * 0.08;
-          curLookX += (mouseLookX - curLookX) * 0.06;
-          curLookY += (mouseLookY - curLookY) * 0.06;
+          if (prefersReducedMotion) {
+            currentAngle = targetAngle;
+            focusBlend = isFocused ? 1 : 0;
+            curLookX = 0;
+            curLookY = 0;
+          } else {
+            currentAngle += (targetAngle - currentAngle) * 0.085;
+            focusBlend += ((isFocused ? 1 : 0) - focusBlend) * 0.08;
+            curLookX += (mouseLookX - curLookX) * 0.06;
+            curLookY += (mouseLookY - curLookY) * 0.06;
+          }
 
           // Wide architectural rotunda orbit (sees 3-4 artworks, skylight oculus, bench & floor reflections!)
           // Smoothly glides forward into close-up Focus mode when an artwork is clicked
@@ -4223,7 +4019,7 @@
           const focusCamDist = Math.max(5.5, roomRadius - 4.35);
           const camDist = browseCamDist + (focusCamDist - browseCamDist) * focusBlend;
 
-          const swayY = Math.sin(clockT * 1.1) * 0.03 * (1 - focusBlend);
+          const swayY = prefersReducedMotion ? 0 : Math.sin(clockT * 1.1) * 0.03 * (1 - focusBlend);
           const camY = FLOOR_Y + 2.65 + (0.18 * focusBlend) + swayY;
 
           const cx = Math.sin(currentAngle) * camDist;
