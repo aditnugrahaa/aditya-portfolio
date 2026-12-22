@@ -3716,29 +3716,66 @@
 
         function makePlacardTexture(numStr, title, meta) {
           const c = document.createElement('canvas');
-          c.width = 512; c.height = 256;
+          c.width = 1024; c.height = 568;
           const ctx = c.getContext('2d');
           ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, 512, 256);
+          ctx.fillRect(0, 0, 1024, 568);
           ctx.fillStyle = '#1D35D1';
-          ctx.fillRect(0, 0, 12, 256);
+          ctx.fillRect(0, 0, 20, 568);
 
+          function wrapLines(text, maxWidth, maxLines) {
+            const words = String(text || '').split(/\s+/).filter(Boolean);
+            const lines = [];
+            let cur = '';
+            for (let i = 0; i < words.length; i++) {
+              const test = cur ? cur + ' ' + words[i] : words[i];
+              if (ctx.measureText(test).width <= maxWidth || !cur) {
+                cur = test;
+              } else {
+                lines.push(cur);
+                cur = words[i];
+                if (lines.length === maxLines - 1) {
+                  let rest = [cur].concat(words.slice(i + 1)).join(' ');
+                  while (ctx.measureText(rest).width > maxWidth && rest.length > 4) {
+                    rest = rest.slice(0, -2) + '…';
+                  }
+                  lines.push(rest);
+                  return lines;
+                }
+              }
+            }
+            if (cur) lines.push(cur);
+            return lines.slice(0, maxLines);
+          }
+
+          // Number badge
           ctx.fillStyle = '#1D35D1';
-          ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(numStr, 36, 62);
+          ctx.font = '700 42px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(numStr, 64, 106);
 
+          // Title (up to 2 crisp wrapped lines, large & readable)
           ctx.fillStyle = '#161316';
-          ctx.font = '800 34px "Archivo", sans-serif';
-          const shortTitle = title.length > 21 ? title.slice(0, 20) + '…' : title;
-          ctx.fillText(shortTitle, 36, 126);
+          ctx.font = '800 62px "Archivo", sans-serif';
+          const titleLines = wrapLines(title, 900, 2);
+          titleLines.forEach((line, idx) => {
+            ctx.fillText(line, 64, 206 + idx * 76);
+          });
 
-          ctx.fillStyle = '#525866';
-          ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-          const shortMeta = meta.length > 32 ? meta.slice(0, 31) + '…' : meta;
-          ctx.fillText(shortMeta, 36, 182);
+          // Subtle hairline divider
+          const divY = titleLines.length > 1 ? 332 : 272;
+          ctx.fillStyle = 'rgba(22, 19, 22, 0.12)';
+          ctx.fillRect(64, divY, 896, 3);
+
+          // Metadata (up to 2 crisp wrapped lines)
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 38px "Plus Jakarta Sans", sans-serif';
+          const metaLines = wrapLines(meta, 900, 2);
+          metaLines.forEach((line, idx) => {
+            ctx.fillText(line, 64, divY + 62 + idx * 50);
+          });
 
           const tex = new THREE.CanvasTexture(c);
-          tex.anisotropy = 4;
+          tex.anisotropy = 8;
           tex.encoding = THREE.sRGBEncoding;
           return tex;
         }
@@ -4034,12 +4071,14 @@
               frameGroup.add(artMesh);
               wallMeshes.push(artMesh);
 
-              // Museum wall placard next to frame
+              // Museum wall placard next to frame (large, retina-crisp, clickable)
               const numLabel = String(i).padStart(2, '0') + ' / ' + String(filtered.length).padStart(2, '0');
               const placMat = new THREE.MeshBasicMaterial({ map: makePlacardTexture(numLabel, work.title, work.meta) });
-              const placMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.46), placMat);
-              placMesh.position.set(frameW * 0.5 + 0.72, -0.58, 0.04);
+              const placMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.84), placMat);
+              placMesh.position.set(frameW * 0.5 + 1.02, -0.45, 0.05);
+              placMesh.userData = { work, slot: i };
               holder.add(placMesh);
+              wallMeshes.push(placMesh);
 
               artworksGroup.add(holder);
 
@@ -4080,8 +4119,8 @@
                   shadowPlane.scale.set((w + 0.42) / (frameW + 0.42), (h + 0.42) / (frameH + 0.42), 1);
                   mirrorArt.scale.set(sxScale, syScale, 1);
                   mirrorFrame.scale.copy(outerFrame.scale);
-                  placMesh.position.x = w * 0.5 + 0.68;
-                  mirrorPlac.position.x = w * 0.5 + 0.68;
+                  placMesh.position.x = w * 0.5 + 1.0;
+                  mirrorPlac.position.x = w * 0.5 + 1.0;
                   artMat.map = loadedTex;
                   artMat.needsUpdate = true;
                 }, undefined, () => {});
