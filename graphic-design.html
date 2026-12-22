@@ -424,6 +424,49 @@
       }
     }
 
+    /* 3D Circular Exhibition Gallery */
+    .gd-exhibition-stage {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      background: #E7E5DF;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .gd-exhibition-stage.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh !important;
+      z-index: 80;
+      border: none;
+      margin: 0 !important;
+    }
+    @media (min-width: 640px) {
+      .gd-exhibition-stage { height: 660px; }
+    }
+    @media (min-width: 1024px) {
+      .gd-exhibition-stage { height: 740px; }
+    }
+    .gd-minimap-node {
+      cursor: pointer;
+      transition: r 0.2s ease, fill 0.2s ease, opacity 0.2s ease;
+    }
+    .gd-minimap-node:hover {
+      r: 4.8;
+      fill: #1D35D1;
+    }
+    #gd-3d-detail-card {
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #gd-3d-detail-card.is-hidden-card {
+      opacity: 0;
+      transform: translate3d(20px, 0, 0);
+      pointer-events: none;
+    }
+
     /* Splash Intro Overlay */
     #splash-screen {
       position: fixed;
@@ -1091,19 +1134,32 @@
     <section id="sony-campaigns" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-24">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8 pb-6 rule-bottom">
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-6">
           <p class="text-xs font-semibold text-cobalt mb-2">Featured Campaigns</p>
           <h2 class="type-subhead text-4xl sm:text-5xl text-ink">
             Campaign Design
           </h2>
         </div>
-        <p class="lg:col-span-5 text-sm sm:text-base text-inkMuted leading-relaxed">
-          A collection of seasonal promotions and product launches, grouped by format: Key Visual (KV), POSM (Retail Print), Magazine, and Digital &amp; Social.
-        </p>
+        <div class="lg:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed max-w-md">
+            A collection of seasonal promotions and product launches, grouped by format: Key Visual (KV), POSM (Retail Print), Magazine, and Digital &amp; Social.
+          </p>
+          <!-- View Mode Switcher: 3D Exhibition vs List View -->
+          <div class="inline-flex items-center p-1 bg-sheet rule-box shrink-0 self-start sm:self-end" role="group" aria-label="Gallery view mode">
+            <button type="button" id="view-btn-3d" onclick="setCampaignView('3d')" class="btn-press px-3.5 py-2 text-xs font-semibold bg-ink text-white inline-flex items-center gap-1.5 whitespace-nowrap">
+              <i class="ph-bold ph-cube"></i>
+              <span>3D Gallery</span>
+            </button>
+            <button type="button" id="view-btn-grid" onclick="setCampaignView('grid')" class="btn-press px-3.5 py-2 text-xs font-semibold text-ink hover:bg-white inline-flex items-center gap-1.5 whitespace-nowrap">
+              <i class="ph-bold ph-squares-four"></i>
+              <span>List View</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Campaign Category Filter Bar (All / KV / POSM / Magazine / Digital) -->
-      <div class="flex flex-wrap items-center gap-2 mb-12" role="tablist" aria-label="Filter campaign category">
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filter campaign category">
         <button type="button" role="tab" aria-selected="true" data-filter="all" onclick="filterCampaigns('all')" class="campaign-filter-btn px-4 py-2 text-xs font-semibold rule-box bg-cobalt text-white transition-colors">
           All Works <span class="filter-count opacity-75 ml-1">(23)</span>
         </button>
@@ -1121,8 +1177,96 @@
         </button>
       </div>
 
-      <!-- Asymmetric 2-Column Offset Exhibition Layout -->
-      <div id="campaign-grid" class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- 3D Circular Exhibition Room (Three.js Architectural Museum Rotunda) -->
+      <div id="campaign-3d-stage" class="gd-exhibition-stage mb-12" aria-label="3D Circular Exhibition Gallery">
+        <canvas id="campaign-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- Hover Tooltip inside 3D Room -->
+        <div id="gd-3d-hover-tip" class="hidden absolute pointer-events-none z-20 px-3 py-1.5 bg-[#11131C]/90 text-white text-[11px] font-medium backdrop-blur-md border border-white/15 shadow-lg whitespace-nowrap">
+          <span id="gd-3d-hover-title"></span>
+          <span class="text-[#93C5FD] ml-1.5">&bull; Click to focus</span>
+        </div>
+
+        <!-- Top HUD Bar -->
+        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none z-10">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#11131C]/82 backdrop-blur-md border border-white/15 text-white text-xs shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
+            <span class="font-semibold tracking-wide uppercase text-[11px]">3D Museum Room</span>
+            <span class="hidden md:inline text-white/60">&bull; Drag to walk &middot; Click artwork to focus</span>
+          </div>
+
+          <div class="flex items-center gap-2 pointer-events-auto">
+            <button type="button" id="gd-room-theme-btn" onclick="toggle3DRoomTheme()" class="btn-press px-3 py-2 bg-[#11131C]/82 hover:bg-cobalt text-white border border-white/15 backdrop-blur-md text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg" aria-label="Toggle gallery lighting">
+              <i id="gd-room-theme-icon" class="ph-bold ph-moon"></i>
+              <span id="gd-room-theme-label" class="hidden sm:inline">Cobalt Night</span>
+            </button>
+
+            <button type="button" id="gd-room-fs-btn" onclick="toggle3DFullscreen()" class="btn-press w-9 h-9 bg-[#11131C]/82 hover:bg-cobalt text-white border border-white/15 backdrop-blur-md flex items-center justify-center shadow-lg" aria-label="Toggle fullscreen 3D room">
+              <i id="gd-room-fs-icon" class="ph-bold ph-corners-out"></i>
+            </button>
+
+            <button type="button" onclick="setCampaignView('grid')" class="btn-press px-3.5 py-2 bg-white/95 hover:bg-cobalt hover:text-white text-ink text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
+              <i class="ph-bold ph-squares-four"></i>
+              <span>List View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Artwork Focus Detail Card (slides in when focused on an artwork) -->
+        <aside id="gd-3d-detail-card" class="is-hidden-card absolute top-20 right-4 w-[min(320px,calc(100%-2rem))] bg-[#11131C]/90 backdrop-blur-xl border border-white/15 text-white p-5 z-20 shadow-2xl">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="gd-detail-meta" class="text-[11px] font-mono text-[#93C5FD]">KV &bull; 2025</span>
+            <button type="button" onclick="exit3DFocus()" class="w-7 h-7 bg-white/10 hover:bg-cobalt text-white flex items-center justify-center text-xs transition-colors" aria-label="Step back from artwork">
+              <i class="ph-bold ph-x"></i>
+            </button>
+          </div>
+          <h3 id="gd-detail-title" class="type-subhead text-xl text-white leading-tight mb-2"></h3>
+          <p id="gd-detail-desc" class="text-xs text-white/75 leading-relaxed mb-4 line-clamp-4"></p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openFocused3DLightbox()" class="btn-press flex-1 px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+              <span>Full Preview</span>
+              <i class="ph-bold ph-arrows-out-simple"></i>
+            </button>
+            <button type="button" onclick="exit3DFocus()" class="btn-press px-3 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">
+              Step Back
+            </button>
+          </div>
+        </aside>
+
+        <!-- Bottom-Left Circular Minimap HUD + Active Artwork Pill -->
+        <div class="absolute bottom-4 left-4 flex items-center gap-3 pointer-events-none z-10 max-w-[calc(100%-11rem)]">
+          <div class="pointer-events-auto w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#11131C]/85 backdrop-blur-md border border-white/15 flex items-center justify-center shrink-0 shadow-xl">
+            <svg id="gd-minimap-svg" viewBox="0 0 100 100" class="w-full h-full" aria-label="Exhibition room minimap"></svg>
+          </div>
+          <div class="px-3.5 py-2.5 bg-[#11131C]/85 backdrop-blur-md border border-white/15 text-white min-w-0 shadow-xl">
+            <div class="flex items-center gap-2 text-[11px] font-mono text-[#93C5FD]">
+              <span id="gd-3d-counter">ENTRANCE</span>
+              <span class="text-white/30">&bull;</span>
+              <span id="gd-3d-cat" class="truncate">23 WORKS &middot; ONE ROUND</span>
+            </div>
+            <div id="gd-3d-title" class="text-xs sm:text-sm font-semibold text-white truncate mt-0.5">
+              ADT Campaign Exhibition
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Navigation & Inspect Controls -->
+        <div class="absolute bottom-4 right-4 flex items-center gap-2 z-10">
+          <button type="button" id="gd-3d-inspect" onclick="inspectActive3DWork()" class="hidden btn-press px-3.5 py-2 bg-cobalt hover:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-lg">
+            <span id="gd-3d-inspect-label">Focus Work</span>
+            <i class="ph-bold ph-magnifying-glass-plus"></i>
+          </button>
+          <button type="button" onclick="stepExhibition(-1)" class="btn-press w-10 h-10 bg-[#11131C]/85 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Previous artwork">
+            <i class="ph-bold ph-arrow-left"></i>
+          </button>
+          <button type="button" onclick="stepExhibition(1)" class="btn-press w-10 h-10 bg-[#11131C]/85 hover:bg-cobalt text-white border border-white/20 flex items-center justify-center shadow-lg" aria-label="Next artwork">
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Asymmetric 2-Column Offset Exhibition Layout (List View) -->
+      <div id="campaign-grid" class="hidden grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
         
         <!-- Campaign 1: Sony Days (7 Cols) -->
         <article data-campaign-cat="kv" class="md:col-span-7 space-y-4">
@@ -1938,7 +2082,35 @@
       openLightbox('image', s.src, s.title);
     }
 
-    // Campaign Category Filter (All / KV / POSM / Magazine / Digital)
+    // Campaign Category Filter (All / KV / POSM / Magazine / Digital) + 3D/Grid View Switcher
+    let rebuild3DExhibitionFn = null;
+    let resize3DExhibitionFn = null;
+
+    function setCampaignView(mode) {
+      const stage3d = document.getElementById('campaign-3d-stage');
+      const grid = document.getElementById('campaign-grid');
+      const btn3d = document.getElementById('view-btn-3d');
+      const btnGrid = document.getElementById('view-btn-grid');
+      if (!stage3d || !grid) return;
+
+      const is3D = mode === '3d';
+      stage3d.classList.toggle('hidden', !is3D);
+      grid.classList.toggle('hidden', is3D);
+
+      if (btn3d && btnGrid) {
+        btn3d.className = is3D
+          ? 'btn-press px-3.5 py-2 text-xs font-semibold bg-ink text-white inline-flex items-center gap-1.5 whitespace-nowrap'
+          : 'btn-press px-3.5 py-2 text-xs font-semibold text-ink hover:bg-white inline-flex items-center gap-1.5 whitespace-nowrap';
+        btnGrid.className = !is3D
+          ? 'btn-press px-3.5 py-2 text-xs font-semibold bg-ink text-white inline-flex items-center gap-1.5 whitespace-nowrap'
+          : 'btn-press px-3.5 py-2 text-xs font-semibold text-ink hover:bg-white inline-flex items-center gap-1.5 whitespace-nowrap';
+      }
+
+      if (is3D && resize3DExhibitionFn) {
+        requestAnimationFrame(resize3DExhibitionFn);
+      }
+    }
+
     function filterCampaigns(category) {
       document.querySelectorAll('.campaign-filter-btn').forEach(btn => {
         const active = btn.getAttribute('data-filter') === category;
@@ -1954,6 +2126,7 @@
         card.classList.toggle('hidden', !show);
         card.classList.toggle('md:!mt-0', isFiltered);
       });
+      if (rebuild3DExhibitionFn) rebuild3DExhibitionFn(category);
     }
 
     (function initUXEnhancements() {
@@ -3262,6 +3435,1008 @@
         window.addEventListener('DOMContentLoaded', run);
       } else {
         run();
+      }
+    })();
+
+    // 7. 3D Circular Architectural Museum Rotunda (Three.js — Daylight & Cobalt Night)
+    let stepExhibitionFn = null;
+    let inspectActive3DWorkFn = null;
+    let exit3DFocusFn = null;
+    let openFocused3DLightboxFn = null;
+    let toggle3DRoomThemeFn = null;
+    let toggle3DFullscreenFn = null;
+
+    function stepExhibition(dir) { if (stepExhibitionFn) stepExhibitionFn(dir); }
+    function inspectActive3DWork() { if (inspectActive3DWorkFn) inspectActive3DWorkFn(); }
+    function exit3DFocus() { if (exit3DFocusFn) exit3DFocusFn(); }
+    function openFocused3DLightbox() { if (openFocused3DLightboxFn) openFocused3DLightboxFn(); }
+    function toggle3DRoomTheme() { if (toggle3DRoomThemeFn) toggle3DRoomThemeFn(); }
+    function toggle3DFullscreen() { if (toggle3DFullscreenFn) toggle3DFullscreenFn(); }
+
+    (function init3DExhibitionGallery() {
+      const boot = () => {
+        const stage = document.getElementById('campaign-3d-stage');
+        const canvas = document.getElementById('campaign-3d-canvas');
+        const minimapSvg = document.getElementById('gd-minimap-svg');
+        const counterEl = document.getElementById('gd-3d-counter');
+        const catEl = document.getElementById('gd-3d-cat');
+        const titleEl = document.getElementById('gd-3d-title');
+        const inspectBtn = document.getElementById('gd-3d-inspect');
+        const inspectLabel = document.getElementById('gd-3d-inspect-label');
+        const detailCard = document.getElementById('gd-3d-detail-card');
+        const detailMeta = document.getElementById('gd-detail-meta');
+        const detailTitle = document.getElementById('gd-detail-title');
+        const detailDesc = document.getElementById('gd-detail-desc');
+        const hoverTip = document.getElementById('gd-3d-hover-tip');
+        const hoverTitle = document.getElementById('gd-3d-hover-title');
+        const themeIcon = document.getElementById('gd-room-theme-icon');
+        const themeLabel = document.getElementById('gd-room-theme-label');
+        const fsIcon = document.getElementById('gd-room-fs-icon');
+        if (!stage || !canvas || typeof THREE === 'undefined') return;
+
+        // Collect all campaign works from #campaign-grid DOM (single source of truth)
+        const allWorks = Array.from(document.querySelectorAll('#campaign-grid > article[data-campaign-cat]')).map((art, idx) => {
+          const cat = art.getAttribute('data-campaign-cat') || 'kv';
+          const title = (art.querySelector('h3')?.textContent || `Work ${idx + 1}`).trim();
+          const meta = (art.querySelector('h3')?.nextElementSibling?.textContent || cat.toUpperCase()).trim();
+          const desc = (art.querySelector('p')?.textContent || '').trim();
+          const img = art.querySelector('img');
+          const vid = art.querySelector('video');
+          const clickEl = art.querySelector('[onclick*="openLightbox"]');
+          const onclickRaw = clickEl ? clickEl.getAttribute('onclick') : '';
+          let lbType = vid ? 'video' : 'image';
+          let lbSrc = img ? img.getAttribute('src') : (vid ? vid.getAttribute('src') : '');
+          let lbCap = title;
+
+          if (onclickRaw && onclickRaw.includes('openLightbox(')) {
+            const m = onclickRaw.match(/openLightbox\('([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']*)'\)/);
+            if (m) {
+              lbType = m[1];
+              lbSrc = m[2];
+              lbCap = m[3].replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+            }
+          }
+
+          return {
+            index: idx,
+            cat,
+            title,
+            meta,
+            desc,
+            imgSrc: img ? img.getAttribute('src') : null,
+            vidSrc: vid ? vid.getAttribute('src') : null,
+            lbType,
+            lbSrc,
+            lbCap
+          };
+        });
+
+        const ROOM_THEMES = {
+          daylight: {
+            bg: 0xEAE8E2,
+            fog: 0xEAE8E2,
+            fogDensity: 0.014,
+            wallColor: 0xF2F0EB,
+            seamColor: '#DDD9D0',
+            ceilingColor: 0xF4F2ED,
+            oculusCore: '#FFFFFF',
+            oculusEdge: '#E8E5DC',
+            floorColor: 0xF1EFEA,
+            floorOpacity: 0.72,
+            baseboardColor: 0x262830,
+            benchTop: 0xB6A996,
+            benchBase: 0x1D1E22,
+            frameColor: 0x1A1B1F,
+            matColor: 0xFAF9F6,
+            trackColor: 0x14161A,
+            spotConeColor: 0xFFFDF5,
+            spotConeOpacity: 0.08,
+            ambientColor: 0xFFFFFF,
+            ambientInt: 0.88,
+            centerLightColor: 0xFFFDF8,
+            centerLightInt: 0.72,
+            accentLightColor: 0x1D35D1,
+            accentLightInt: 0.25,
+            entBg: '#F2F0EB',
+            entTitle: '#161316',
+            entSub: '#1D35D1',
+            entMuted: '#525866'
+          },
+          night: {
+            bg: 0x0B0E18,
+            fog: 0x0B0E18,
+            fogDensity: 0.018,
+            wallColor: 0x141928,
+            seamColor: '#1E263D',
+            ceilingColor: 0x0E1220,
+            oculusCore: '#3B66F5',
+            oculusEdge: '#0E1220',
+            floorColor: 0x0B0E17,
+            floorOpacity: 0.68,
+            baseboardColor: 0x06080E,
+            benchTop: 0x252D44,
+            benchBase: 0x080A10,
+            frameColor: 0x0A0C12,
+            matColor: 0x1B2235,
+            trackColor: 0x07090F,
+            spotConeColor: 0x60A5FA,
+            spotConeOpacity: 0.12,
+            ambientColor: 0xC7D8FF,
+            ambientInt: 0.56,
+            centerLightColor: 0xDCE8FF,
+            centerLightInt: 0.65,
+            accentLightColor: 0x2563EB,
+            accentLightInt: 1.15,
+            entBg: '#141928',
+            entTitle: '#FFFFFF',
+            entSub: '#60A5FA',
+            entMuted: '#94A3B8'
+          }
+        };
+
+        let roomMode = 'daylight';
+        let activeCategory = 'all';
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(56, stage.clientWidth / Math.max(1, stage.clientHeight), 0.1, 140);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        resize3DExhibitionFn = function () {
+          const w = stage.clientWidth;
+          const h = Math.max(1, stage.clientHeight);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        };
+        window.addEventListener('resize', resize3DExhibitionFn);
+
+        const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.88);
+        scene.add(ambientLight);
+        const centerLight = new THREE.PointLight(0xFFFDF8, 0.72, 70);
+        centerLight.position.set(0, 5.8, 0);
+        scene.add(centerLight);
+        const accentLight = new THREE.PointLight(0x1D35D1, 0.25, 50);
+        accentLight.position.set(0, 2.2, 0);
+        scene.add(accentLight);
+
+        const roomGroup = new THREE.Group();
+        scene.add(roomGroup);
+        const artworksGroup = new THREE.Group();
+        scene.add(artworksGroup);
+        const reflectionGroup = new THREE.Group();
+        scene.add(reflectionGroup);
+
+        const texLoader = new THREE.TextureLoader();
+        texLoader.setCrossOrigin('anonymous');
+
+        const FLOOR_Y = -1.35;
+
+        // Procedural Architectural Plaster Wall Texture (subtle gallery panel seams)
+        function makeWallTexture(theme) {
+          const c = document.createElement('canvas');
+          c.width = 1024; c.height = 512;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#' + theme.wallColor.toString(16).padStart(6, '0');
+          ctx.fillRect(0, 0, 1024, 512);
+
+          // Soft overhead architectural wash gradient
+          const grad = ctx.createLinearGradient(0, 0, 0, 512);
+          grad.addColorStop(0, 'rgba(0,0,0,0.08)');
+          grad.addColorStop(0.18, 'rgba(255,255,255,0.06)');
+          grad.addColorStop(0.75, 'rgba(0,0,0,0.02)');
+          grad.addColorStop(1, 'rgba(0,0,0,0.12)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1024, 512);
+
+          // Subtle architectural vertical panel joints
+          ctx.strokeStyle = theme.seamColor;
+          ctx.lineWidth = 2;
+          for (let x = 0; x < 1024; x += 128) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, 512);
+            ctx.stroke();
+          }
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          tex.repeat.set(6, 1);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        // Procedural Glowing Oculus Skylight Texture
+        function makeOculusTexture(theme) {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 240);
+          g.addColorStop(0, theme.oculusCore);
+          g.addColorStop(0.72, theme.oculusCore);
+          g.addColorStop(0.92, theme.oculusEdge);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 512, 512);
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        // Soft Radial Volumetric Spotlight Cone Texture
+        function makeSpotWashTexture(colorHex) {
+          const c = document.createElement('canvas');
+          c.width = 256; c.height = 512;
+          const ctx = c.getContext('2d');
+          const r = (colorHex >> 16) & 255;
+          const g = (colorHex >> 8) & 255;
+          const b = colorHex & 255;
+          const grad = ctx.createRadialGradient(128, 120, 8, 128, 220, 210);
+          grad.addColorStop(0, `rgba(${r},${g},${b},0.65)`);
+          grad.addColorStop(0.45, `rgba(${r},${g},${b},0.22)`);
+          grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 256, 512);
+          const tex = new THREE.CanvasTexture(c);
+          return tex;
+        }
+
+        // Entrance Wall Typography Texture (Frantz Lamothe museum wall lettering style)
+        function makeEntranceTexture(count, theme) {
+          const c = document.createElement('canvas');
+          c.width = 1024; c.height = 640;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = theme.entBg;
+          ctx.fillRect(0, 0, 1024, 640);
+
+          ctx.fillStyle = theme.entSub;
+          ctx.fillRect(96, 154, 72, 6);
+
+          ctx.fillStyle = theme.entSub;
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('ADITYA NUGRAHA · VISUAL ARCHIVE', 96, 206);
+
+          ctx.fillStyle = theme.entTitle;
+          ctx.font = '800 84px "Archivo", sans-serif';
+          ctx.fillText('Campaign', 96, 306);
+          ctx.fillText('Exhibition', 96, 392);
+
+          ctx.fillStyle = theme.entMuted;
+          ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`${count} WORKS  ·  ONE ROUND  ·  DRAG TO WALK`, 96, 466);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.anisotropy = 4;
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function makePlacardTexture(numStr, title, meta) {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 256;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 512, 256);
+          ctx.fillStyle = '#1D35D1';
+          ctx.fillRect(0, 0, 12, 256);
+
+          ctx.fillStyle = '#1D35D1';
+          ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(numStr, 36, 62);
+
+          ctx.fillStyle = '#161316';
+          ctx.font = '800 34px "Archivo", sans-serif';
+          const shortTitle = title.length > 21 ? title.slice(0, 20) + '…' : title;
+          ctx.fillText(shortTitle, 36, 126);
+
+          ctx.fillStyle = '#525866';
+          ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+          const shortMeta = meta.length > 32 ? meta.slice(0, 31) + '…' : meta;
+          ctx.fillText(shortMeta, 36, 182);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.anisotropy = 4;
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function makeFallbackArtTexture(work) {
+          const c = document.createElement('canvas');
+          c.width = 768; c.height = 576;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 0, 768, 576);
+          g.addColorStop(0, '#1D35D1');
+          g.addColorStop(1, '#0F172A');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 768, 576);
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(36, 36, 696, 504);
+
+          if (work.vidSrc) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(384, 236, 48, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#1D35D1';
+            ctx.beginPath();
+            ctx.moveTo(370, 214);
+            ctx.lineTo(412, 236);
+            ctx.lineTo(370, 258);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#93C5FD';
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(work.meta, 384, 345);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 38px "Archivo", sans-serif';
+          ctx.fillText(work.title.slice(0, 24), 384, 405);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.anisotropy = 4;
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        let nodes = [];
+        let wallMeshes = [];
+        let artworkEntries = []; // { holder, mirrorHolder, spotMat, baseZ, targetLift, currentLift }
+        let roomRadius = 17;
+        let currentAngle = 0;
+        let targetAngle = 0;
+        let dragVelocity = 0;
+        let activeNodeIdx = 0;
+        let isFocused = false;
+        let focusBlend = 0; // 0 = wide museum browse, 1 = close-up artwork focus
+        let mouseLookX = 0, mouseLookY = 0;
+        let curLookX = 0, curLookY = 0;
+        let hoveredSlot = -1;
+        let fovWedgeEl = null;
+
+        function buildRoom(category, preserveAngle) {
+          activeCategory = category;
+          const theme = ROOM_THEMES[roomMode];
+          scene.background = new THREE.Color(theme.bg);
+          scene.fog = new THREE.FogExp2(theme.fog, theme.fogDensity);
+          stage.style.background = '#' + theme.bg.toString(16).padStart(6, '0');
+
+          ambientLight.color.setHex(theme.ambientColor);
+          ambientLight.intensity = theme.ambientInt;
+          centerLight.color.setHex(theme.centerLightColor);
+          centerLight.intensity = theme.centerLightInt;
+          accentLight.color.setHex(theme.accentLightColor);
+          accentLight.intensity = theme.accentLightInt;
+
+          while (roomGroup.children.length) roomGroup.remove(roomGroup.children[0]);
+          while (artworksGroup.children.length) artworksGroup.remove(artworksGroup.children[0]);
+          while (reflectionGroup.children.length) reflectionGroup.remove(reflectionGroup.children[0]);
+          wallMeshes = [];
+          artworkEntries = [];
+
+          const filtered = category === 'all' ? allWorks : allWorks.filter(w => w.cat === category);
+          const totalSlots = filtered.length + 1;
+          roomRadius = Math.max(11.5, totalSlots * 0.92);
+
+          // 1. Curved Plaster Museum Wall
+          const wallTex = makeWallTexture(theme);
+          const wallGeo = new THREE.CylinderGeometry(roomRadius, roomRadius, 7.6, 72, 1, true);
+          const wallMat = new THREE.MeshStandardMaterial({
+            map: wallTex,
+            roughness: 0.92,
+            metalness: 0.02,
+            side: THREE.BackSide
+          });
+          const wall = new THREE.Mesh(wallGeo, wallMat);
+          wall.position.y = FLOOR_Y + 3.8;
+          roomGroup.add(wall);
+
+          // Bottom Shadow-Gap Baseboard Trim
+          const baseTrim = new THREE.Mesh(
+            new THREE.CylinderGeometry(roomRadius - 0.04, roomRadius - 0.04, 0.16, 72, 1, true),
+            new THREE.MeshBasicMaterial({ color: theme.baseboardColor, side: THREE.BackSide })
+          );
+          baseTrim.position.y = FLOOR_Y + 0.08;
+          roomGroup.add(baseTrim);
+
+          // 2. Ceiling Dome & Glowing Architectural Oculus Skylight
+          const ceilingRing = new THREE.Mesh(
+            new THREE.RingGeometry(roomRadius * 0.56, roomRadius + 0.4, 72),
+            new THREE.MeshStandardMaterial({ color: theme.ceilingColor, roughness: 0.9, side: THREE.DoubleSide })
+          );
+          ceilingRing.rotation.x = Math.PI / 2;
+          ceilingRing.position.y = FLOOR_Y + 7.55;
+          roomGroup.add(ceilingRing);
+
+          const oculusMesh = new THREE.Mesh(
+            new THREE.CircleGeometry(roomRadius * 0.59, 64),
+            new THREE.MeshBasicMaterial({ map: makeOculusTexture(theme), side: THREE.DoubleSide })
+          );
+          oculusMesh.rotation.x = Math.PI / 2;
+          oculusMesh.position.y = FLOOR_Y + 7.85;
+          roomGroup.add(oculusMesh);
+
+          // 3. Matte-Black Circular Track-Lighting Ring + Individual 3D Spotlight Fixtures
+          const trackRadius = roomRadius - 2.3;
+          const trackY = FLOOR_Y + 6.45;
+          const trackRing = new THREE.Mesh(
+            new THREE.TorusGeometry(trackRadius, 0.055, 8, 72),
+            new THREE.MeshStandardMaterial({ color: theme.trackColor, roughness: 0.4, metalness: 0.65 })
+          );
+          trackRing.rotation.x = Math.PI / 2;
+          trackRing.position.y = trackY;
+          roomGroup.add(trackRing);
+
+          // Suspended drop rods connecting track ring to ceiling
+          for (let r = 0; r < 12; r++) {
+            const ra = (r / 12) * Math.PI * 2;
+            const rod = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.018, 0.018, 1.15, 6),
+              new THREE.MeshStandardMaterial({ color: theme.trackColor, roughness: 0.5 })
+            );
+            rod.position.set(Math.sin(ra) * trackRadius, trackY + 0.58, -Math.cos(ra) * trackRadius);
+            roomGroup.add(rod);
+          }
+
+          // 4. Glossy Semi-Transparent Museum Floor (reveals real-time mirrored reflectionGroup beneath!)
+          const floorMesh = new THREE.Mesh(
+            new THREE.CircleGeometry(roomRadius + 0.6, 72),
+            new THREE.MeshStandardMaterial({
+              color: theme.floorColor,
+              roughness: 0.14,
+              metalness: 0.18,
+              transparent: true,
+              opacity: theme.floorOpacity
+            })
+          );
+          floorMesh.rotation.x = -Math.PI / 2;
+          floorMesh.position.y = FLOOR_Y;
+          roomGroup.add(floorMesh);
+
+          // Subtle architectural floor ring inlay
+          const inlayRing = new THREE.Mesh(
+            new THREE.RingGeometry(roomRadius - 3.6, roomRadius - 3.55, 72),
+            new THREE.MeshBasicMaterial({ color: 0x1D35D1, transparent: true, opacity: roomMode === 'daylight' ? 0.16 : 0.35, side: THREE.DoubleSide })
+          );
+          inlayRing.rotation.x = -Math.PI / 2;
+          inlayRing.position.y = FLOOR_Y + 0.008;
+          roomGroup.add(inlayRing);
+
+          // 5. Center Sculpted Round Museum Bench (with mirrored reflection underneath)
+          function makeBench() {
+            const g = new THREE.Group();
+            const base = new THREE.Mesh(
+              new THREE.CylinderGeometry(1.9, 1.9, 0.22, 42),
+              new THREE.MeshStandardMaterial({ color: theme.benchBase, roughness: 0.55 })
+            );
+            base.position.y = FLOOR_Y + 0.11;
+            g.add(base);
+            const cushion = new THREE.Mesh(
+              new THREE.CylinderGeometry(2.1, 2.08, 0.52, 42),
+              new THREE.MeshStandardMaterial({ color: theme.benchTop, roughness: 0.78 })
+            );
+            cushion.position.y = FLOOR_Y + 0.46;
+            g.add(cushion);
+            return g;
+          }
+          roomGroup.add(makeBench());
+
+          // Position real-time reflection group mirrored across Y = FLOOR_Y
+          reflectionGroup.scale.set(1, -1, 1);
+          reflectionGroup.position.set(0, FLOOR_Y * 2, 0);
+          reflectionGroup.add(makeBench());
+          // Mirror the track ring & oculus into the glossy floor!
+          const mirrorTrack = trackRing.clone();
+          reflectionGroup.add(mirrorTrack);
+
+          // 6. Populate Curved Wall with Entrance + Framed Artworks + Track Spotlights
+          nodes = [];
+          const panelDist = roomRadius - 0.22;
+          const spotWashTex = makeSpotWashTexture(theme.spotConeColor);
+          const canGeo = new THREE.CylinderGeometry(0.08, 0.1, 0.28, 10);
+          const canMat = new THREE.MeshStandardMaterial({ color: theme.trackColor, roughness: 0.4, metalness: 0.6 });
+
+          for (let i = 0; i < totalSlots; i++) {
+            const angle = (i / totalSlots) * Math.PI * 2;
+            const px = Math.sin(angle) * panelDist;
+            const pz = -Math.cos(angle) * panelDist;
+            const rotY = -angle;
+
+            // Physical spotlight fixture on the overhead track ring aimed at this bay
+            const sx = Math.sin(angle) * trackRadius;
+            const sz = -Math.cos(angle) * trackRadius;
+            const spotCan = new THREE.Mesh(canGeo, canMat);
+            spotCan.position.set(sx, trackY - 0.18, sz);
+            spotCan.lookAt(px, FLOOR_Y + 2.5, pz);
+            spotCan.rotateX(Math.PI / 2);
+            roomGroup.add(spotCan);
+
+            if (i === 0) {
+              const entTex = makeEntranceTexture(filtered.length, theme);
+              const entMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(4.6, 2.9),
+                new THREE.MeshBasicMaterial({ map: entTex })
+              );
+              entMesh.position.set(px, FLOOR_Y + 2.85, pz);
+              entMesh.rotation.y = rotY;
+              artworksGroup.add(entMesh);
+
+              const entMirror = entMesh.clone();
+              reflectionGroup.add(entMirror);
+
+              nodes.push({
+                slot: 0,
+                angle,
+                isEntrance: true,
+                title: 'ADT Campaign Exhibition',
+                meta: `${filtered.length} WORKS · ONE ROUND`,
+                work: null
+              });
+            } else {
+              const work = filtered[i - 1];
+              const frameW = 3.0;
+              const frameH = 2.25;
+
+              const holder = new THREE.Group();
+              holder.position.set(px, FLOOR_Y + 2.85, pz);
+              holder.rotation.y = rotY;
+
+              // Volumetric spotlight wash on the wall behind the frame
+              const spotMat = new THREE.MeshBasicMaterial({
+                map: spotWashTex,
+                transparent: true,
+                opacity: theme.spotConeOpacity,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+              });
+              const spotPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 5.4), spotMat);
+              spotPlane.position.set(0, 0.75, -0.06);
+              holder.add(spotPlane);
+
+              // Subtle wall drop shadow plane
+              const shadowPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(frameW + 0.42, frameH + 0.42),
+                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: roomMode === 'daylight' ? 0.14 : 0.35 })
+              );
+              shadowPlane.position.set(0.06, -0.08, -0.03);
+              holder.add(shadowPlane);
+
+              // 3D Extruded Museum Frame + Mat Board
+              const frameGroup = new THREE.Group();
+              holder.add(frameGroup);
+
+              const outerFrame = new THREE.Mesh(
+                new THREE.BoxGeometry(frameW + 0.24, frameH + 0.24, 0.14),
+                new THREE.MeshStandardMaterial({ color: theme.frameColor, roughness: 0.45, metalness: 0.15 })
+              );
+              outerFrame.position.z = 0.04;
+              frameGroup.add(outerFrame);
+
+              const matBoard = new THREE.Mesh(
+                new THREE.PlaneGeometry(frameW + 0.12, frameH + 0.12),
+                new THREE.MeshBasicMaterial({ color: theme.matColor })
+              );
+              matBoard.position.z = 0.115;
+              frameGroup.add(matBoard);
+
+              const fallbackTex = makeFallbackArtTexture(work);
+              const artMat = new THREE.MeshBasicMaterial({ map: fallbackTex });
+              const artMesh = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), artMat);
+              artMesh.position.z = 0.125;
+              artMesh.userData = { work, slot: i };
+              frameGroup.add(artMesh);
+              wallMeshes.push(artMesh);
+
+              // Museum wall placard next to frame
+              const numLabel = String(i).padStart(2, '0') + ' / ' + String(filtered.length).padStart(2, '0');
+              const placMat = new THREE.MeshBasicMaterial({ map: makePlacardTexture(numLabel, work.title, work.meta) });
+              const placMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.46), placMat);
+              placMesh.position.set(frameW * 0.5 + 0.72, -0.58, 0.04);
+              holder.add(placMesh);
+
+              artworksGroup.add(holder);
+
+              // Real-time mirrored copy in reflectionGroup for glossy floor reflection
+              const mirrorHolder = new THREE.Group();
+              mirrorHolder.position.copy(holder.position);
+              mirrorHolder.rotation.copy(holder.rotation);
+              const mirrorFrame = outerFrame.clone();
+              const mirrorArt = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), artMat);
+              mirrorArt.position.z = 0.125;
+              const mirrorPlac = placMesh.clone();
+              mirrorHolder.add(mirrorFrame);
+              mirrorHolder.add(mirrorArt);
+              mirrorHolder.add(mirrorPlac);
+              reflectionGroup.add(mirrorHolder);
+
+              artworkEntries.push({
+                slot: i,
+                frameGroup,
+                spotMat,
+                baseSpotOpacity: theme.spotConeOpacity,
+                currentLift: 0
+              });
+
+              if (work.imgSrc) {
+                texLoader.load(work.imgSrc, (loadedTex) => {
+                  loadedTex.anisotropy = 4;
+                  loadedTex.encoding = THREE.sRGBEncoding;
+                  const aspect = loadedTex.image ? loadedTex.image.width / Math.max(1, loadedTex.image.height) : 1.33;
+                  const clamped = Math.max(0.72, Math.min(1.62, aspect));
+                  const w = Math.min(3.35, 2.3 * clamped);
+                  const h = w / clamped;
+                  const sxScale = w / frameW;
+                  const syScale = h / frameH;
+                  artMesh.scale.set(sxScale, syScale, 1);
+                  matBoard.scale.set((w + 0.12) / (frameW + 0.12), (h + 0.12) / (frameH + 0.12), 1);
+                  outerFrame.scale.set((w + 0.24) / (frameW + 0.24), (h + 0.24) / (frameH + 0.24), 1);
+                  shadowPlane.scale.set((w + 0.42) / (frameW + 0.42), (h + 0.42) / (frameH + 0.42), 1);
+                  mirrorArt.scale.set(sxScale, syScale, 1);
+                  mirrorFrame.scale.copy(outerFrame.scale);
+                  placMesh.position.x = w * 0.5 + 0.68;
+                  mirrorPlac.position.x = w * 0.5 + 0.68;
+                  artMat.map = loadedTex;
+                  artMat.needsUpdate = true;
+                }, undefined, () => {});
+              }
+
+              nodes.push({
+                slot: i,
+                angle,
+                isEntrance: false,
+                title: work.title,
+                meta: work.meta,
+                numLabel,
+                work
+              });
+            }
+          }
+
+          if (!preserveAngle) {
+            currentAngle = 0;
+            targetAngle = 0;
+            isFocused = false;
+            updateDetailCard(null);
+          }
+          renderMinimap();
+          updateHUD(preserveAngle ? Math.min(activeNodeIdx, nodes.length - 1) : 0);
+        }
+
+        function renderMinimap() {
+          if (!minimapSvg) return;
+          minimapSvg.innerHTML = '';
+
+          // Live camera FOV direction wedge
+          fovWedgeEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          fovWedgeEl.setAttribute('d', 'M50,50 L36,16 A36,36 0 0,1 64,16 Z');
+          fovWedgeEl.setAttribute('fill', 'rgba(59, 130, 246, 0.26)');
+          fovWedgeEl.setAttribute('transform', 'rotate(0 50 50)');
+          minimapSvg.appendChild(fovWedgeEl);
+
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('cx', '50');
+          ring.setAttribute('cy', '50');
+          ring.setAttribute('r', '36');
+          ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', 'rgba(255,255,255,0.22)');
+          ring.setAttribute('stroke-width', '1.2');
+          minimapSvg.appendChild(ring);
+
+          const centerDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          centerDot.setAttribute('cx', '50');
+          centerDot.setAttribute('cy', '50');
+          centerDot.setAttribute('r', '4');
+          centerDot.setAttribute('fill', 'rgba(255,255,255,0.22)');
+          minimapSvg.appendChild(centerDot);
+
+          nodes.forEach((n, idx) => {
+            const x = 50 + Math.sin(n.angle) * 36;
+            const y = 50 - Math.cos(n.angle) * 36;
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', x.toFixed(1));
+            dot.setAttribute('cy', y.toFixed(1));
+            dot.setAttribute('r', idx === activeNodeIdx ? '4.5' : (n.isEntrance ? '3.4' : '2.3'));
+            dot.setAttribute('fill', idx === activeNodeIdx ? '#3B82F6' : (n.isEntrance ? '#FFFFFF' : 'rgba(255,255,255,0.48)'));
+            dot.setAttribute('class', 'gd-minimap-node');
+            dot.setAttribute('data-node-idx', String(idx));
+            dot.addEventListener('click', () => goToSlot(idx, false));
+            minimapSvg.appendChild(dot);
+          });
+        }
+
+        function updateDetailCard(node) {
+          if (!detailCard) return;
+          if (!node || node.isEntrance || !isFocused || !node.work) {
+            detailCard.classList.add('is-hidden-card');
+            return;
+          }
+          if (detailMeta) detailMeta.textContent = node.numLabel + ' · ' + node.meta;
+          if (detailTitle) detailTitle.textContent = node.work.title;
+          if (detailDesc) detailDesc.textContent = node.work.desc || 'Campaign visual artwork from the exhibition archive.';
+          detailCard.classList.remove('is-hidden-card');
+        }
+
+        function updateHUD(idx) {
+          activeNodeIdx = idx;
+          const node = nodes[idx];
+          if (!node) return;
+          if (counterEl) counterEl.textContent = node.isEntrance ? 'ENTRANCE' : node.numLabel;
+          if (catEl) catEl.textContent = node.meta;
+          if (titleEl) titleEl.textContent = node.title;
+          if (inspectBtn) {
+            inspectBtn.classList.toggle('hidden', node.isEntrance);
+            if (inspectLabel) inspectLabel.textContent = isFocused ? 'Full Preview' : 'Focus Work';
+          }
+          if (isFocused) updateDetailCard(node);
+
+          if (minimapSvg) {
+            minimapSvg.querySelectorAll('.gd-minimap-node').forEach((dot) => {
+              const i = parseInt(dot.getAttribute('data-node-idx') || '0', 10);
+              const isAct = i === idx;
+              const isEnt = nodes[i] && nodes[i].isEntrance;
+              dot.setAttribute('r', isAct ? '4.6' : (isEnt ? '3.4' : '2.3'));
+              dot.setAttribute('fill', isAct ? '#3B82F6' : (isEnt ? '#FFFFFF' : 'rgba(255,255,255,0.48)'));
+            });
+          }
+        }
+
+        function normalizeDiff(a, b) {
+          let d = (a - b) % (Math.PI * 2);
+          if (d > Math.PI) d -= Math.PI * 2;
+          if (d < -Math.PI) d += Math.PI * 2;
+          return d;
+        }
+
+        function findNearestSlot(angle) {
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          nodes.forEach((n, i) => {
+            const d = Math.abs(normalizeDiff(angle, n.angle));
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          });
+          return bestIdx;
+        }
+
+        function goToSlot(idx, focusAfter) {
+          if (!nodes.length) return;
+          const wrapped = ((idx % nodes.length) + nodes.length) % nodes.length;
+          const delta = normalizeDiff(nodes[wrapped].angle, targetAngle);
+          targetAngle += delta;
+          dragVelocity = 0;
+          if (typeof focusAfter === 'boolean') {
+            isFocused = focusAfter && !nodes[wrapped].isEntrance;
+          } else if (nodes[wrapped].isEntrance) {
+            isFocused = false;
+          }
+          updateHUD(wrapped);
+          updateDetailCard(isFocused ? nodes[wrapped] : null);
+        }
+
+        stepExhibitionFn = function (dir) {
+          goToSlot(activeNodeIdx + dir, isFocused);
+        };
+
+        inspectActive3DWorkFn = function () {
+          const node = nodes[activeNodeIdx];
+          if (!node || !node.work) return;
+          if (!isFocused) {
+            goToSlot(activeNodeIdx, true);
+          } else {
+            openLightbox(node.work.lbType, node.work.lbSrc, node.work.lbCap);
+          }
+        };
+
+        exit3DFocusFn = function () {
+          isFocused = false;
+          updateDetailCard(null);
+          updateHUD(activeNodeIdx);
+        };
+
+        openFocused3DLightboxFn = function () {
+          const node = nodes[activeNodeIdx];
+          if (node && node.work) {
+            openLightbox(node.work.lbType, node.work.lbSrc, node.work.lbCap);
+          }
+        };
+
+        toggle3DRoomThemeFn = function () {
+          roomMode = roomMode === 'daylight' ? 'night' : 'daylight';
+          if (themeIcon) themeIcon.className = roomMode === 'daylight' ? 'ph-bold ph-moon' : 'ph-bold ph-sun';
+          if (themeLabel) themeLabel.textContent = roomMode === 'daylight' ? 'Cobalt Night' : 'Daylight Museum';
+          buildRoom(activeCategory, true);
+        };
+
+        toggle3DFullscreenFn = function () {
+          const fs = stage.classList.toggle('is-fullscreen');
+          document.body.style.overflow = fs ? 'hidden' : '';
+          if (fsIcon) fsIcon.className = fs ? 'ph-bold ph-corners-in' : 'ph-bold ph-corners-out';
+          requestAnimationFrame(resize3DExhibitionFn);
+        };
+
+        // Drag with Momentum Inertia + Hover Raycasting + Mouse-Look Parallax
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let isDragging = false;
+        let dragMoved = false;
+        let startX = 0;
+        let lastX = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          dragMoved = false;
+          dragVelocity = 0;
+          startX = e.clientX;
+          lastX = e.clientX;
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+          const ny = -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1);
+          mouseLookX = nx;
+          mouseLookY = ny;
+
+          if (isDragging) {
+            const dx = e.clientX - lastX;
+            if (Math.abs(e.clientX - startX) > 6) {
+              dragMoved = true;
+              if (isFocused) exit3DFocusFn();
+            }
+            const step = -dx * 0.0036;
+            targetAngle += step;
+            dragVelocity = step * 0.7;
+            lastX = e.clientX;
+            const nearest = findNearestSlot(targetAngle);
+            if (nearest !== activeNodeIdx) updateHUD(nearest);
+            if (hoverTip) hoverTip.classList.add('hidden');
+            return;
+          }
+
+          // Hover raycast for interactive highlight & tooltip
+          pointer.set(nx, ny);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(wallMeshes, false);
+          if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.work) {
+            const hit = hits[0].object.userData;
+            hoveredSlot = hit.slot;
+            canvas.style.cursor = 'pointer';
+            if (hoverTip && hoverTitle) {
+              hoverTitle.textContent = hit.work.title;
+              const tipX = Math.min(rect.width - 210, Math.max(16, e.clientX - rect.left + 16));
+              const tipY = Math.max(64, e.clientY - rect.top - 18);
+              hoverTip.style.left = tipX + 'px';
+              hoverTip.style.top = tipY + 'px';
+              hoverTip.classList.remove('hidden');
+            }
+          } else {
+            hoveredSlot = -1;
+            canvas.style.cursor = 'grab';
+            if (hoverTip) hoverTip.classList.add('hidden');
+          }
+        });
+
+        canvas.addEventListener('pointerleave', () => {
+          mouseLookX = 0;
+          mouseLookY = 0;
+          hoveredSlot = -1;
+          if (hoverTip) hoverTip.classList.add('hidden');
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (!dragMoved) {
+            const rect = canvas.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+            pointer.y = -(((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1);
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(wallMeshes, false);
+            if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.work) {
+              const hitData = hits[0].object.userData;
+              if (isFocused && activeNodeIdx === hitData.slot) {
+                openLightbox(hitData.work.lbType, hitData.work.lbSrc, hitData.work.lbCap);
+              } else {
+                goToSlot(hitData.slot, true);
+              }
+            } else if (isFocused) {
+              exit3DFocusFn();
+            }
+          }
+        });
+
+        // Keyboard navigation (Arrows + Escape to exit focus or fullscreen)
+        window.addEventListener('keydown', (e) => {
+          if (stage.classList.contains('hidden')) return;
+          if (e.key === 'Escape') {
+            if (isFocused) { exit3DFocusFn(); return; }
+            if (stage.classList.contains('is-fullscreen')) { toggle3DFullscreenFn(); return; }
+          }
+          const rect = stage.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          if (e.key === 'ArrowRight') stepExhibition(1);
+          if (e.key === 'ArrowLeft') stepExhibition(-1);
+        });
+
+        rebuild3DExhibitionFn = (cat) => buildRoom(cat, false);
+        buildRoom('all', false);
+
+        let clockT = 0;
+        function animate3DRoom() {
+          requestAnimationFrame(animate3DRoom);
+          if (stage.classList.contains('hidden')) return;
+
+          clockT += 0.016;
+
+          // Smooth momentum inertia after dragging
+          if (!isDragging && Math.abs(dragVelocity) > 0.0001) {
+            targetAngle += dragVelocity;
+            dragVelocity *= 0.92;
+            const nearest = findNearestSlot(targetAngle);
+            if (nearest !== activeNodeIdx) updateHUD(nearest);
+          }
+
+          currentAngle += (targetAngle - currentAngle) * 0.085;
+          focusBlend += ((isFocused ? 1 : 0) - focusBlend) * 0.08;
+          curLookX += (mouseLookX - curLookX) * 0.06;
+          curLookY += (mouseLookY - curLookY) * 0.06;
+
+          // Wide architectural rotunda orbit (sees 3-4 artworks, skylight oculus, bench & floor reflections!)
+          // Smoothly glides forward into close-up Focus mode when an artwork is clicked
+          const browseCamDist = Math.max(3.2, roomRadius * 0.42);
+          const focusCamDist = Math.max(5.5, roomRadius - 4.35);
+          const camDist = browseCamDist + (focusCamDist - browseCamDist) * focusBlend;
+
+          const swayY = Math.sin(clockT * 1.1) * 0.03 * (1 - focusBlend);
+          const camY = FLOOR_Y + 2.65 + (0.18 * focusBlend) + swayY;
+
+          const cx = Math.sin(currentAngle) * camDist;
+          const cz = -Math.cos(currentAngle) * camDist;
+          camera.position.set(cx, camY, cz);
+
+          // Subtle head-turn mouse-look parallax
+          const yawOffset = curLookX * 0.14 * (1 - focusBlend * 0.65);
+          const pitchOffset = curLookY * 0.42 * (1 - focusBlend * 0.65);
+          const lookAngle = currentAngle + yawOffset;
+          const lookDist = roomRadius - 0.2;
+          const lx = Math.sin(lookAngle) * lookDist;
+          const lz = -Math.cos(lookAngle) * lookDist;
+          camera.lookAt(lx, FLOOR_Y + 2.75 + pitchOffset, lz);
+
+          // Rotate minimap FOV wedge in real time
+          if (fovWedgeEl) {
+            const deg = ((lookAngle * 180) / Math.PI) % 360;
+            fovWedgeEl.setAttribute('transform', `rotate(${deg.toFixed(1)} 50 50)`);
+          }
+
+          // Animate hovered artwork subtle forward float & spotlight brighten
+          for (let i = 0; i < artworkEntries.length; i++) {
+            const entry = artworkEntries[i];
+            const isHov = entry.slot === hoveredSlot || (isFocused && entry.slot === activeNodeIdx);
+            const targetLift = isHov ? 1 : 0;
+            entry.currentLift += (targetLift - entry.currentLift) * 0.12;
+            entry.frameGroup.position.z = entry.currentLift * 0.22;
+            const s = 1 + entry.currentLift * 0.025;
+            entry.frameGroup.scale.set(s, s, 1);
+            entry.spotMat.opacity = entry.baseSpotOpacity + entry.currentLift * 0.09;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        animate3DRoom();
+      };
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
       }
     })();
   </script>
