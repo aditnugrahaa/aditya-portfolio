@@ -687,8 +687,8 @@
 
       <!-- Center Nav Links -->
       <ul class="hidden lg:flex items-center gap-6 text-xs font-semibold text-inkMuted">
-        <li><a href="#sneak-peek" class="hover:text-cobalt transition-colors">Selected Work</a></li>
         <li><a href="#sony-campaigns" class="hover:text-cobalt transition-colors">Campaign Design</a></li>
+        <li><a href="#sneak-peek" class="hover:text-cobalt transition-colors">Motion Reel</a></li>
         <li><a href="#playground" class="hover:text-cobalt transition-colors">Motion Experiments</a></li>
         <li><a href="#design-process" class="hover:text-cobalt transition-colors">Process</a></li>
         <li><a href="https://adt-motion-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors inline-flex items-center gap-1 whitespace-nowrap"><span>ADT Motion</span><i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a></li>
@@ -716,8 +716,8 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-sheet rule-bottom px-5 py-4">
       <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-ink">
-        <li><a href="#sneak-peek" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-block">Selected Work</a></li>
         <li><a href="#sony-campaigns" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-block">Campaign Design</a></li>
+        <li><a href="#sneak-peek" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-block">Motion Reel</a></li>
         <li><a href="#playground" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-block">Motion Experiments</a></li>
         <li><a href="#design-process" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-block">Process</a></li>
         <li><a href="https://adt-motion-web.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu(false)" class="hover:text-cobalt py-1 inline-flex items-center gap-1"><span>ADT Motion</span><i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a></li>
@@ -869,179 +869,7 @@
     </section>
 
     <!-- ==========================================
-         SECTION 2: SNEAK PEEK GALLERY (Uncropped Uniform-Height Auto-Gliding Parallax Reel)
-         ========================================== -->
-    <section id="sneak-peek" class="py-20 rule-top rule-bottom bg-sheet overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h2 class="type-subhead text-3xl sm:text-5xl text-ink">
-            Selected Work
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-xl">
-            A selection of campaign posters, promotional videos, and product visuals, shown in their original proportions. Hover to slow down the carousel, or click any piece to view it up close.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="scrollReel('sneak-reel', -380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll left">
-            <i class="ph-bold ph-arrow-left"></i>
-          </button>
-          <button type="button" onclick="scrollReel('sneak-reel', 380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll right">
-            <i class="ph-bold ph-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Horizontal Uncropped Auto-Scrolling Art Strip with Parallax Wave -->
-      <div class="-mx-6 parallax-drift-x">
-        <div id="sneak-reel" class="flex items-start gap-6 sm:gap-8 overflow-x-auto no-scrollbar px-8 sm:px-12 lg:px-16 py-8">
-          
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-myp-2024-purrfect-kv.jpg', 'Sony Days MYP 2024: Purr-fect Deals Key Visual')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-myp-2024-purrfect-kv.jpg" alt="Sony Days MYP 2024 Purr-fect Deals Key Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony Days MYP 2024: Purr-fect KV</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-yep-2023-gst-banner.gif', 'Sony Days YEP 2023: Beat the GST Hike (Microsite Banner Animation)')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-yep-2023-gst-banner.gif" alt="Sony Days YEP 2023 Beat the GST Hike Microsite Banner Animation" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony Days YEP 2023: Banner Motion</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-ht-ax7-kv.jpg', 'Sony HT-AX7: Cinematic Sound. Anywhere.')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-ht-ax7-kv.jpg" alt="Sony HT-AX7 Key Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony HT-AX7: Product Key Visual</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/jbl-quantum-tws-air-digital.jpg', 'JBL Quantum TWS Air: Dare to Dive In')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <img src="./assets/jbl-quantum-tws-air-digital.jpg" alt="JBL Quantum TWS Air Digital Ad" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">JBL Quantum TWS Air: Digital Ad</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-bravia-spiderman-digital.jpg', 'Sony BRAVIA 85&quot; x Spider-Man: No Way Home')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <img src="./assets/sony-bravia-spiderman-digital.jpg" alt="Sony BRAVIA Spider-Man No Way Home Social Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">BRAVIA 85&quot; x Spider-Man: Social</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-ndp-2026-bravia9-square.jpg', 'Sony National Day Promotions 2026: BRAVIA 9 II Key Visual')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-ndp-2026-bravia9-square.jpg" alt="Sony National Day Promotions 2026 BRAVIA 9 II Square Key Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">National Day 2026: BRAVIA 9 II</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-99-2024-perfect-timing.jpg', 'Sony 9.9 Campaign 2024: Perfect Timing Key Visual')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-99-2024-perfect-timing.jpg" alt="Sony 9.9 Perfect Timing September 2024 Key Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony 9.9 2024: Perfect Timing</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', './assets/sony-myp-2023-kyoto-secrets.jpg', 'Sony Days MYP 2023: Kyoto by the Sea - Discover the Secrets')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="./assets/sony-myp-2023-kyoto-secrets.jpg" alt="Sony Days Mid Year Promotion 2023 Kyoto by the Sea Discover the Secrets" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony Days MYP 2023: Kyoto by the Sea</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/PtbeygkBTYwu88UfhBhecJjr7kE.jpg', 'Sony Days: Year-End Promo Poster')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/PtbeygkBTYwu88UfhBhecJjr7kE.jpg" alt="Sony Days Year-End Promo Poster" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Sony Days: Year-End Key Visual</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/obOWrVZdbxnDBbelegbrFmirbc.webm', 'Retail Promo Animation Reel')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <video src="https://framerusercontent.com/assets/obOWrVZdbxnDBbelegbrFmirbc.webm" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
-            </div>
-            <figcaption class="text-xs text-inkMuted">Promo Animation Reel</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/E6VkDzhOEmin0Dyt5Pp5XY3RZw0.jpg', 'Sony REON POCKET 5: Product Campaign')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/E6VkDzhOEmin0Dyt5Pp5XY3RZw0.jpg" alt="Sony REON POCKET 5 Product Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">REON POCKET 5: Product Sheet</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif', 'Promo Sticker Loop Animation')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif" alt="Promo Loop Animation" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Campaign Sticker Loop</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg', 'Editorial Campaign Layout')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg" alt="Editorial Campaign Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Editorial &amp; Offer Poster</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/jfF4nLBJI1KTV6Hqn8LElGOSBMw.mp4', 'Brand Identity Motion Sequence')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <video src="https://framerusercontent.com/assets/jfF4nLBJI1KTV6Hqn8LElGOSBMw.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
-            </div>
-            <figcaption class="text-xs text-inkMuted">Brand Motion Sequence</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg', 'Audio &amp; Camera Lineup Composition')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg" alt="Audio and Camera Product Lineup" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Product Lineup Layout</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg', 'Seasonal Campaign Poster')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg" alt="Seasonal Campaign Poster" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Seasonal Campaign Poster</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/clRrVCTToXY4RUqegfpKweb3E4.mp4', 'Typography &amp; Transition Study')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <video src="https://framerusercontent.com/assets/clRrVCTToXY4RUqegfpKweb3E4.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
-            </div>
-            <figcaption class="text-xs text-inkMuted">Kinetic Type Study</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg', 'Retail Display Collateral')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg" alt="Retail Display Visual" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Retail Display Collateral</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png', 'Visual Identity Exploration')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
-              <img src="https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png" alt="Visual Identity System" loading="eager" class="h-full w-auto max-w-none block object-contain" />
-            </div>
-            <figcaption class="text-xs text-inkMuted">Identity Exploration</figcaption>
-          </figure>
-
-          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/qMXljhkcPfPnT2usUuN9acpoQ.mp4', 'Promo Motion Video')">
-            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
-              <video src="https://framerusercontent.com/assets/qMXljhkcPfPnT2usUuN9acpoQ.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
-            </div>
-            <figcaption class="text-xs text-inkMuted">Promo Motion Reel</figcaption>
-          </figure>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 3: SONY CAMPAIGNS (Asymmetric Print Exhibition)
+         SECTION 2: SONY CAMPAIGNS (3D Museum Exhibition & List View)
          ========================================== -->
     <section id="sony-campaigns" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-24">
       
@@ -1548,113 +1376,164 @@
     </section>
 
     <!-- ==========================================
-         SECTION 5: PLAYGROUND (8 Real-Time Generative Motion Studies)
+         SECTION 3: MOTION & VISUAL REEL (Unique Motion Videos & Explorations)
          ========================================== -->
-    <section id="playground" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-24">
-      <div class="max-w-2xl mb-12 space-y-2">
+    <section id="sneak-peek" class="py-20 rule-top rule-bottom bg-sheet overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold text-cobalt mb-2">Motion &amp; Explorations</p>
+          <h2 class="type-subhead text-3xl sm:text-5xl text-ink">
+            Motion &amp; Visual Reel
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-xl">
+            Short-form promo animations, identity explorations, and kinetic visual studies not featured in the main exhibition room. Hover to slow down, or click to view up close.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="scrollReel('sneak-reel', -380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll left">
+            <i class="ph-bold ph-arrow-left"></i>
+          </button>
+          <button type="button" onclick="scrollReel('sneak-reel', 380)" class="btn-press w-10 h-10 bg-white hover:bg-ink hover:text-white rule-box flex items-center justify-center" aria-label="Scroll right">
+            <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Uncropped Auto-Scrolling Reel (10 Unique Items) -->
+      <div class="-mx-6 parallax-drift-x">
+        <div id="sneak-reel" class="flex items-start gap-6 sm:gap-8 overflow-x-auto no-scrollbar px-8 sm:px-12 lg:px-16 py-8">
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/obOWrVZdbxnDBbelegbrFmirbc.webm', 'Retail Promo Animation Reel')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
+              <video src="https://framerusercontent.com/assets/obOWrVZdbxnDBbelegbrFmirbc.webm" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
+            </div>
+            <figcaption class="text-xs text-inkMuted">Promo Animation Reel</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif', 'Promo Sticker Loop Animation')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/3SilbuQP494449MW0JFVMT2ekr0.gif" alt="Promo Loop Animation" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Campaign Sticker Loop</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/jfF4nLBJI1KTV6Hqn8LElGOSBMw.mp4', 'Brand Identity Motion Sequence')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
+              <video src="https://framerusercontent.com/assets/jfF4nLBJI1KTV6Hqn8LElGOSBMw.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
+            </div>
+            <figcaption class="text-xs text-inkMuted">Brand Motion Sequence</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg', 'Editorial Campaign Layout')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/NOOZBLfDpRhUAVH08RdMXt3K0g.jpg" alt="Editorial Campaign Visual" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Editorial &amp; Offer Poster</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/clRrVCTToXY4RUqegfpKweb3E4.mp4', 'Typography &amp; Transition Study')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
+              <video src="https://framerusercontent.com/assets/clRrVCTToXY4RUqegfpKweb3E4.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
+            </div>
+            <figcaption class="text-xs text-inkMuted">Kinetic Type Study</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg', 'Audio &amp; Camera Lineup Composition')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/V2X3tK9w9dUQMWscXIJOW0BCpc.jpg" alt="Audio and Camera Product Lineup" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Product Lineup Layout</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg', 'Seasonal Campaign Poster')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/LYgeXEOMkTjay0MIs6JG7VgMw.jpg" alt="Seasonal Campaign Poster" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Seasonal Campaign Poster</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg', 'Retail Display Collateral')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/NFbujMV1yMeZRBUBc8QyxT0nZ6c.jpg" alt="Retail Display Visual" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Retail Display Collateral</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('image', 'https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png', 'Visual Identity Exploration')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-white">
+              <img src="https://framerusercontent.com/images/gu7HdoI7z55WRDg2leviFOCqmw.png" alt="Visual Identity System" loading="lazy" class="h-full w-auto max-w-none block object-contain" />
+            </div>
+            <figcaption class="text-xs text-inkMuted">Identity Exploration</figcaption>
+          </figure>
+
+          <figure class="sneak-item shrink-0 w-auto space-y-2 cursor-pointer group" onclick="openLightbox('video', 'https://framerusercontent.com/assets/qMXljhkcPfPnT2usUuN9acpoQ.mp4', 'Promo Motion Video')">
+            <div class="overflow-hidden rule-box h-[250px] sm:h-[320px] lg:h-[360px] w-fit bg-ink">
+              <video src="https://framerusercontent.com/assets/qMXljhkcPfPnT2usUuN9acpoQ.mp4" preload="metadata" data-lazy-video loop muted playsinline class="h-full w-auto max-w-none block min-w-[200px] sm:min-w-[250px]"></video>
+            </div>
+            <figcaption class="text-xs text-inkMuted">Promo Motion Reel</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: PLAYGROUND (4 Curated Generative Motion Studies)
+         ========================================== -->
+    <section id="playground" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20">
+      <div class="max-w-2xl mb-10 space-y-2">
         <p class="text-xs font-semibold text-cobalt">Interactive Motion Lab</p>
         <h2 class="type-subhead text-3xl sm:text-5xl text-ink">
-          Kinetic & Form Experiments
+          Kinetic &amp; Form Experiments
         </h2>
         <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-          Eight procedural motion studies rendered in real time on HTML5 canvas at 60 fps. Hover over a canvas to interact, or click to view it full screen.
+          Four procedural motion studies rendered in real time on HTML5 canvas at 60 fps. Hover over a canvas to interact, or click to view it full screen.
         </p>
       </div>
 
-      <!-- Asymmetric 4-Col Procedural Motion Grid with Scroll Parallax Columns -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-start">
-        
-        <!-- Column 1 -->
-        <div class="space-y-4 sm:space-y-6 parallax-down">
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 0, 'Matriks Tipografi Kinetik')">
-            <div class="relative aspect-[4/5] bg-ink overflow-hidden">
-              <canvas data-motion-study="0" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Kinetic Typography Matrix</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
+      <!-- Clean 4-Col Single-Row Procedural Motion Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
 
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 1, 'Gelombang Kurva Bézier')">
-            <div class="relative aspect-square bg-white overflow-hidden">
-              <canvas data-motion-study="1" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Bézier Curve Waves</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="cursor-pointer bg-sheet rule-box p-2.5 group" onclick="openLightbox('motion', 0, 'Kinetic Typography Matrix')">
+          <div class="relative aspect-[4/5] bg-ink overflow-hidden">
+            <canvas data-motion-study="0" class="w-full h-full block"></canvas>
+          </div>
+          <figcaption class="pt-2.5 text-xs flex items-center justify-between text-ink">
+            <span class="font-semibold">Kinetic Typography Matrix</span>
+            <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
+          </figcaption>
+        </figure>
 
-        <!-- Column 2 -->
-        <div class="space-y-4 sm:space-y-6 md:mt-10 parallax-up">
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 2, 'Denyut Monogram ADT')">
-            <div class="relative aspect-[5/4] bg-ink overflow-hidden">
-              <canvas data-motion-study="2" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">ADT Monogram Pulse</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
+        <figure class="cursor-pointer bg-sheet rule-box p-2.5 group" onclick="openLightbox('motion', 2, 'ADT Monogram Pulse')">
+          <div class="relative aspect-[4/5] bg-ink overflow-hidden">
+            <canvas data-motion-study="2" class="w-full h-full block"></canvas>
+          </div>
+          <figcaption class="pt-2.5 text-xs flex items-center justify-between text-ink">
+            <span class="font-semibold">ADT Monogram Pulse</span>
+            <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
+          </figcaption>
+        </figure>
 
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 3, 'Rotasi Grid Swiss Modular')">
-            <div class="relative aspect-[4/5] bg-paper overflow-hidden">
-              <canvas data-motion-study="3" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Modular Swiss Grid Rotation</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="cursor-pointer bg-sheet rule-box p-2.5 group" onclick="openLightbox('motion', 3, 'Modular Swiss Grid Rotation')">
+          <div class="relative aspect-[4/5] bg-paper overflow-hidden">
+            <canvas data-motion-study="3" class="w-full h-full block"></canvas>
+          </div>
+          <figcaption class="pt-2.5 text-xs flex items-center justify-between text-ink">
+            <span class="font-semibold">Modular Swiss Grid</span>
+            <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
+          </figcaption>
+        </figure>
 
-        <!-- Column 3 -->
-        <div class="space-y-4 sm:space-y-6 parallax-down">
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 4, 'Koreografi Komponen Antarmuka')">
-            <div class="relative aspect-[4/5] bg-white overflow-hidden">
-              <canvas data-motion-study="4" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Interface Choreography</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 5, 'Refraksi Kaca &amp; Orbit Warna')">
-            <div class="relative aspect-[5/4] bg-ink overflow-hidden">
-              <canvas data-motion-study="5" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Glass Refraction & Orbit</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Column 4 -->
-        <div class="space-y-4 sm:space-y-6 md:mt-14 parallax-up">
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 6, 'Gelombang Dimensi Isometrik')">
-            <div class="relative aspect-square bg-ink overflow-hidden">
-              <canvas data-motion-study="6" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Isometric Waves</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-
-          <figure class="cursor-pointer bg-sheet rule-box p-2 group" onclick="openLightbox('motion', 7, 'Grafik Kecepatan Keyframe')">
-            <div class="relative aspect-[4/5] bg-ink overflow-hidden">
-              <canvas data-motion-study="7" class="w-full h-full block"></canvas>
-            </div>
-            <figcaption class="pt-2 text-xs flex items-center justify-between text-ink">
-              <span class="font-semibold">Keyframe Easing Curve</span>
-              <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="cursor-pointer bg-sheet rule-box p-2.5 group" onclick="openLightbox('motion', 6, 'Isometric Waves')">
+          <div class="relative aspect-[4/5] bg-ink overflow-hidden">
+            <canvas data-motion-study="6" class="w-full h-full block"></canvas>
+          </div>
+          <figcaption class="pt-2.5 text-xs flex items-center justify-between text-ink">
+            <span class="font-semibold">Isometric Waves</span>
+            <i class="ph-bold ph-arrows-out-simple text-inkMuted group-hover:text-cobalt"></i>
+          </figcaption>
+        </figure>
 
       </div>
     </section>
@@ -1681,7 +1560,7 @@
             <span>Brand Identity</span>
           </div>
           <div class="p-4 bg-ink flex items-center gap-2.5">
-            <i class="ph-bold ph-poster text-[#7D8EF0] text-base"></i>
+            <i class="ph-bold ph-image text-[#7D8EF0] text-base"></i>
             <span>Campaign Key Visuals</span>
           </div>
           <div class="p-4 bg-ink flex items-center gap-2.5">
